@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fluid-orb-03",
+  "type": "registry:component",
+  "title": "Size",
+  "description": "Set the diameter in pixels with size (default 240).",
+  "access": "member",
+  "dependencies": [],
+  "registryDependencies": [
+    "fluid-orb"
+  ],
+  "files": [
+    {
+      "path": "components/ai/fluid-orb/fluid-orb-03/fluid-orb-03.tsx",
+      "type": "registry:component",
+      "content": "import { FluidOrb } from \"@/components/ai/fluid-orb\"\n\nexport function FluidOrbSize() {\n  return (\n    <div className=\"flex w-full flex-wrap items-end justify-center gap-8 py-8\">\n      <FluidOrb size={64} aria-hidden />\n      <FluidOrb size={120} aria-hidden />\n      <FluidOrb size={180} aria-hidden />\n    </div>\n  )\n}\n",
+      "target": "components/ai/fluid-orb/fluid-orb-03/fluid-orb-03.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

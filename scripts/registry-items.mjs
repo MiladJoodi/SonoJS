@@ -6,6 +6,7 @@
 
 import { readFileSync } from "node:fs"
 
+import { aiExampleRegistryItems } from "./ai-example-registry-items.generated.mjs"
 import { cursorRegistryItems } from "./registry-cursor-items.mjs"
 import { textRegistryItems } from "./registry-text-items.mjs"
 
@@ -2224,32 +2225,32 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/agent-activity/index.tsx",
         type: "registry:ui",
-        target: "components/sonojs/agent-activity/index.tsx",
+        target: "components/ai/agent-activity/index.tsx",
       },
       {
         path: "packages/ui/src/components/agent-activity/activity-row.tsx",
         type: "registry:ui",
-        target: "components/sonojs/agent-activity/activity-row.tsx",
+        target: "components/ai/agent-activity/activity-row.tsx",
       },
       {
         path: "packages/ui/src/components/agent-activity/types.ts",
         type: "registry:ui",
-        target: "components/sonojs/agent-activity/types.ts",
+        target: "components/ai/agent-activity/types.ts",
       },
       {
         path: "packages/ui/src/components/agent-activity/thinking-shimmer.tsx",
         type: "registry:ui",
-        target: "components/sonojs/agent-activity/thinking-shimmer.tsx",
+        target: "components/ai/agent-activity/thinking-shimmer.tsx",
       },
       {
         path: "packages/ui/src/components/agent-activity/text-shimmer.tsx",
         type: "registry:ui",
-        target: "components/sonojs/agent-activity/text-shimmer.tsx",
+        target: "components/ai/agent-activity/text-shimmer.tsx",
       },
       {
         path: "packages/ui/src/components/agent-activity/text-shimmer-styles.ts",
         type: "registry:ui",
-        target: "components/sonojs/agent-activity/text-shimmer-styles.ts",
+        target: "components/ai/agent-activity/text-shimmer-styles.ts",
       },
     ],
   },
@@ -2264,22 +2265,22 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/agent-activity-2/index.tsx",
         type: "registry:ui",
-        target: "components/sonojs/agent-activity-2/index.tsx",
+        target: "components/ai/agent-activity-2/index.tsx",
       },
       {
         path: "packages/ui/src/components/agent-activity-2/thinking-shimmer.tsx",
         type: "registry:ui",
-        target: "components/sonojs/agent-activity-2/thinking-shimmer.tsx",
+        target: "components/ai/agent-activity-2/thinking-shimmer.tsx",
       },
       {
         path: "packages/ui/src/components/agent-activity-2/text-shimmer.tsx",
         type: "registry:ui",
-        target: "components/sonojs/agent-activity-2/text-shimmer.tsx",
+        target: "components/ai/agent-activity-2/text-shimmer.tsx",
       },
       {
         path: "packages/ui/src/components/agent-activity-2/text-shimmer-styles.ts",
         type: "registry:ui",
-        target: "components/sonojs/agent-activity-2/text-shimmer-styles.ts",
+        target: "components/ai/agent-activity-2/text-shimmer-styles.ts",
       },
     ],
   },
@@ -2300,7 +2301,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/ai-sidebar.tsx",
         type: "registry:ui",
-        target: "components/sonojs/ai-sidebar.tsx",
+        target: "components/ai/ai-sidebar/index.tsx",
       },
     ],
   },
@@ -2315,12 +2316,12 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/task-list/index.tsx",
         type: "registry:ui",
-        target: "components/sonojs/task-list/index.tsx",
+        target: "components/ai/task-list/index.tsx",
       },
       {
         path: "packages/ui/src/components/task-list/text-shimmer.tsx",
         type: "registry:ui",
-        target: "components/sonojs/task-list/text-shimmer.tsx",
+        target: "components/ai/task-list/text-shimmer.tsx",
       },
     ],
   },
@@ -2335,7 +2336,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/task-rows.tsx",
         type: "registry:ui",
-        target: "components/sonojs/task-rows.tsx",
+        target: "components/ai/task-rows/index.tsx",
       },
     ],
   },
@@ -2356,7 +2357,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/terminal.tsx",
         type: "registry:ui",
-        target: "components/sonojs/terminal.tsx",
+        target: "components/ai/terminal/index.tsx",
       },
     ],
   },
@@ -2372,7 +2373,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/todo-list.tsx",
         type: "registry:ui",
-        target: "components/sonojs/todo-list.tsx",
+        target: "components/ai/todo-list/index.tsx",
       },
     ],
   },
@@ -2387,12 +2388,12 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/transcription/index.tsx",
         type: "registry:ui",
-        target: "components/sonojs/transcription/index.tsx",
+        target: "components/ai/transcription/index.tsx",
       },
       {
         path: "packages/ui/src/components/transcription/media/demo.mp3",
         type: "registry:file",
-        target: "components/sonojs/transcription/media/demo.mp3",
+        target: "components/ai/transcription/media/demo.mp3",
       },
     ],
   },
@@ -2407,7 +2408,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/prompt-input.tsx",
         type: "registry:ui",
-        target: "components/sonojs/prompt-input.tsx",
+        target: "components/ai/prompt-input/index.tsx",
       },
     ],
   },
@@ -2428,7 +2429,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/prompt-input-2.tsx",
         type: "registry:ui",
-        target: "components/sonojs/prompt-input-2.tsx",
+        target: "components/ai/prompt-input-2/index.tsx",
       },
       {
         path: "packages/ui/src/lib/ease.ts",
@@ -2448,7 +2449,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/agent-code.tsx",
         type: "registry:ui",
-        target: "components/sonojs/agent-code.tsx",
+        target: "components/ai/agent-code/index.tsx",
       },
     ],
   },
@@ -2470,7 +2471,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/agent-code-block.tsx",
         type: "registry:ui",
-        target: "components/sonojs/agent-code-block.tsx",
+        target: "components/ai/agent-code-block/index.tsx",
       },
       {
         path: "packages/ui/src/lib/ease.ts",
@@ -2497,7 +2498,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/file-diff.tsx",
         type: "registry:ui",
-        target: "components/sonojs/file-diff.tsx",
+        target: "components/ai/file-diff/index.tsx",
       },
     ],
   },
@@ -2513,42 +2514,42 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/citations/index.tsx",
         type: "registry:ui",
-        target: "components/sonojs/citations/index.tsx",
+        target: "components/ai/citations/index.tsx",
       },
       {
         path: "packages/ui/src/components/citations/media.ts",
         type: "registry:ui",
-        target: "components/sonojs/citations/media.ts",
+        target: "components/ai/citations/media.ts",
       },
       {
         path: "packages/ui/src/components/citations/media/mdn.svg",
         type: "registry:file",
-        target: "components/sonojs/citations/media/mdn.svg",
+        target: "components/ai/citations/media/mdn.svg",
       },
       {
         path: "packages/ui/src/components/citations/media/tc39.svg",
         type: "registry:file",
-        target: "components/sonojs/citations/media/tc39.svg",
+        target: "components/ai/citations/media/tc39.svg",
       },
       {
         path: "packages/ui/src/components/citations/media/node.svg",
         type: "registry:file",
-        target: "components/sonojs/citations/media/node.svg",
+        target: "components/ai/citations/media/node.svg",
       },
       {
         path: "packages/ui/src/components/citations/media/wiki.svg",
         type: "registry:file",
-        target: "components/sonojs/citations/media/wiki.svg",
+        target: "components/ai/citations/media/wiki.svg",
       },
       {
         path: "packages/ui/src/components/citations/media/seriouseats.svg",
         type: "registry:file",
-        target: "components/sonojs/citations/media/seriouseats.svg",
+        target: "components/ai/citations/media/seriouseats.svg",
       },
       {
         path: "packages/ui/src/components/citations/media/nyt.svg",
         type: "registry:file",
-        target: "components/sonojs/citations/media/nyt.svg",
+        target: "components/ai/citations/media/nyt.svg",
       },
     ],
   },
@@ -2564,7 +2565,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/streaming-response.tsx",
         type: "registry:ui",
-        target: "components/sonojs/streaming-response.tsx",
+        target: "components/ai/streaming-response/index.tsx",
       },
     ],
   },
@@ -2579,17 +2580,17 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/structured-output/index.ts",
         type: "registry:ui",
-        target: "components/sonojs/structured-output/index.ts",
+        target: "components/ai/structured-output/index.ts",
       },
       {
         path: "packages/ui/src/components/structured-output/data-table.tsx",
         type: "registry:ui",
-        target: "components/sonojs/structured-output/data-table.tsx",
+        target: "components/ai/structured-output/data-table.tsx",
       },
       {
         path: "packages/ui/src/components/structured-output/data-table.module.css",
         type: "registry:ui",
-        target: "components/sonojs/structured-output/data-table.module.css",
+        target: "components/ai/structured-output/data-table.module.css",
       },
     ],
   },
@@ -2604,7 +2605,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/agent-disclosure.tsx",
         type: "registry:ui",
-        target: "components/sonojs/agent-disclosure.tsx",
+        target: "components/ai/agent-disclosure/index.tsx",
       },
       {
         path: "packages/ui/src/lib/ease.ts",
@@ -2631,7 +2632,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/approval-card.tsx",
         type: "registry:ui",
-        target: "components/sonojs/approval-card.tsx",
+        target: "components/ai/approval-card/index.tsx",
       },
     ],
   },
@@ -2653,7 +2654,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/tool-approval.tsx",
         type: "registry:ui",
-        target: "components/sonojs/tool-approval.tsx",
+        target: "components/ai/tool-approval/index.tsx",
       },
     ],
   },
@@ -3161,7 +3162,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/fluid-orb.tsx",
         type: "registry:ui",
-        target: "components/sonojs/fluid-orb.tsx",
+        target: "components/ai/fluid-orb/index.tsx",
       },
     ],
   },
@@ -3222,22 +3223,22 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/image-generation/index.tsx",
         type: "registry:ui",
-        target: "components/sonojs/image-generation/index.tsx",
+        target: "components/ai/image-generation/index.tsx",
       },
       {
         path: "packages/ui/src/components/image-generation/use-hover-capable.ts",
         type: "registry:ui",
-        target: "components/sonojs/image-generation/use-hover-capable.ts",
+        target: "components/ai/image-generation/use-hover-capable.ts",
       },
       {
         path: "packages/ui/src/components/image-generation/ease.ts",
         type: "registry:ui",
-        target: "components/sonojs/image-generation/ease.ts",
+        target: "components/ai/image-generation/ease.ts",
       },
       {
         path: "packages/ui/src/components/image-generation/media/design.png",
         type: "registry:file",
-        target: "components/sonojs/image-generation/media/design.png",
+        target: "components/ai/image-generation/media/design.png",
       },
     ],
   },
@@ -3252,17 +3253,17 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/image-generation-2/index.tsx",
         type: "registry:ui",
-        target: "components/sonojs/image-generation-2/index.tsx",
+        target: "components/ai/image-generation-2/index.tsx",
       },
       {
         path: "packages/ui/src/components/image-generation-2/text-shimmer-styles.ts",
         type: "registry:ui",
-        target: "components/sonojs/image-generation-2/text-shimmer-styles.ts",
+        target: "components/ai/image-generation-2/text-shimmer-styles.ts",
       },
       {
         path: "packages/ui/src/components/image-generation-2/media/design.png",
         type: "registry:file",
-        target: "components/sonojs/image-generation-2/media/design.png",
+        target: "components/ai/image-generation-2/media/design.png",
       },
     ],
   },
@@ -3278,7 +3279,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/inline-citation.tsx",
         type: "registry:ui",
-        target: "components/sonojs/inline-citation.tsx",
+        target: "components/ai/inline-citation/index.tsx",
       },
     ],
   },
@@ -3324,82 +3325,82 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/thinking-orbs/index.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/index.ts",
+        target: "components/ai/thinking-orbs/index.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/ThinkingOrb.tsx",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/ThinkingOrb.tsx",
+        target: "components/ai/thinking-orbs/ThinkingOrb.tsx",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/types.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/types.ts",
+        target: "components/ai/thinking-orbs/types.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/presets.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/presets.ts",
+        target: "components/ai/thinking-orbs/presets.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/theme.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/theme.ts",
+        target: "components/ai/thinking-orbs/theme.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/LICENSE.md",
         type: "registry:file",
-        target: "components/sonojs/thinking-orbs/LICENSE.md",
+        target: "components/ai/thinking-orbs/LICENSE.md",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/engine/types.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/engine/types.ts",
+        target: "components/ai/thinking-orbs/engine/types.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/engine/core.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/engine/core.ts",
+        target: "components/ai/thinking-orbs/engine/core.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/engine/registry.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/engine/registry.ts",
+        target: "components/ai/thinking-orbs/engine/registry.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/engine/braid.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/engine/braid.ts",
+        target: "components/ai/thinking-orbs/engine/braid.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/engine/lattice.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/engine/lattice.ts",
+        target: "components/ai/thinking-orbs/engine/lattice.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/engine/morph.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/engine/morph.ts",
+        target: "components/ai/thinking-orbs/engine/morph.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/engine/orbits.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/engine/orbits.ts",
+        target: "components/ai/thinking-orbs/engine/orbits.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/engine/profiles.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/engine/profiles.ts",
+        target: "components/ai/thinking-orbs/engine/profiles.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/engine/ribbon.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/engine/ribbon.ts",
+        target: "components/ai/thinking-orbs/engine/ribbon.ts",
       },
       {
         path: "packages/ui/src/components/thinking-orbs/engine/web.ts",
         type: "registry:ui",
-        target: "components/sonojs/thinking-orbs/engine/web.ts",
+        target: "components/ai/thinking-orbs/engine/web.ts",
       },
     ],
   },
@@ -3855,7 +3856,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/mic-selector.tsx",
         type: "registry:ui",
-        target: "components/sonojs/mic-selector.tsx",
+        target: "components/ai/mic-selector/index.tsx",
       },
     ],
   },
@@ -3871,7 +3872,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/model-selector.tsx",
         type: "registry:ui",
-        target: "components/sonojs/model-selector.tsx",
+        target: "components/ai/model-selector/index.tsx",
       },
     ],
   },
@@ -3887,7 +3888,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/open-in-chat.tsx",
         type: "registry:ui",
-        target: "components/sonojs/open-in-chat.tsx",
+        target: "components/ai/open-in-chat/index.tsx",
       },
     ],
   },
@@ -3903,7 +3904,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/queue.tsx",
         type: "registry:ui",
-        target: "components/sonojs/queue.tsx",
+        target: "components/ai/queue/index.tsx",
       },
     ],
   },
@@ -4019,7 +4020,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/persona.tsx",
         type: "registry:ui",
-        target: "components/sonojs/persona.tsx",
+        target: "components/ai/persona/index.tsx",
       },
     ],
   },
@@ -4105,27 +4106,27 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/loading-states/index.tsx",
         type: "registry:ui",
-        target: "components/sonojs/loading-states/index.tsx",
+        target: "components/ai/loading-states/index.tsx",
       },
       {
         path: "packages/ui/src/components/loading-states/loading-state.module.css",
         type: "registry:ui",
-        target: "components/sonojs/loading-states/loading-state.module.css",
+        target: "components/ai/loading-states/loading-state.module.css",
       },
       {
         path: "packages/ui/src/components/loading-states/thinking-shimmer.tsx",
         type: "registry:ui",
-        target: "components/sonojs/loading-states/thinking-shimmer.tsx",
+        target: "components/ai/loading-states/thinking-shimmer.tsx",
       },
       {
         path: "packages/ui/src/components/loading-states/text-shimmer.tsx",
         type: "registry:ui",
-        target: "components/sonojs/loading-states/text-shimmer.tsx",
+        target: "components/ai/loading-states/text-shimmer.tsx",
       },
       {
         path: "packages/ui/src/components/loading-states/text-shimmer-styles.ts",
         type: "registry:ui",
-        target: "components/sonojs/loading-states/text-shimmer-styles.ts",
+        target: "components/ai/loading-states/text-shimmer-styles.ts",
       },
     ],
   },
@@ -4242,17 +4243,17 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/reasoning-text/index.tsx",
         type: "registry:ui",
-        target: "components/sonojs/reasoning-text/index.tsx",
+        target: "components/ai/reasoning-text/index.tsx",
       },
       {
         path: "packages/ui/src/components/reasoning-text/loader.tsx",
         type: "registry:ui",
-        target: "components/sonojs/reasoning-text/loader.tsx",
+        target: "components/ai/reasoning-text/loader.tsx",
       },
       {
         path: "packages/ui/src/components/reasoning-text/text-shimmer-styles.ts",
         type: "registry:ui",
-        target: "components/sonojs/reasoning-text/text-shimmer-styles.ts",
+        target: "components/ai/reasoning-text/text-shimmer-styles.ts",
       },
       {
         path: "packages/ui/src/lib/ease.ts",
@@ -4398,7 +4399,7 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/selection-actions.tsx",
         type: "registry:ui",
-        target: "components/sonojs/selection-actions.tsx",
+        target: "components/ai/selection-actions/index.tsx",
       },
       {
         path: "packages/ui/src/lib/ease.ts",
@@ -5891,42 +5892,42 @@ const registryItemsRaw = [
       {
         path: "packages/ui/src/components/voice-selector/index.tsx",
         type: "registry:ui",
-        target: "components/sonojs/voice-selector/index.tsx",
+        target: "components/ai/voice-selector/index.tsx",
       },
       {
         path: "packages/ui/src/components/voice-selector/demo-previews.ts",
         type: "registry:ui",
-        target: "components/sonojs/voice-selector/demo-previews.ts",
+        target: "components/ai/voice-selector/demo-previews.ts",
       },
       {
         path: "packages/ui/src/components/voice-selector/media/liam.mp3",
         type: "registry:file",
-        target: "components/sonojs/voice-selector/media/liam.mp3",
+        target: "components/ai/voice-selector/media/liam.mp3",
       },
       {
         path: "packages/ui/src/components/voice-selector/media/adam.mp3",
         type: "registry:file",
-        target: "components/sonojs/voice-selector/media/adam.mp3",
+        target: "components/ai/voice-selector/media/adam.mp3",
       },
       {
         path: "packages/ui/src/components/voice-selector/media/alice.mp3",
         type: "registry:file",
-        target: "components/sonojs/voice-selector/media/alice.mp3",
+        target: "components/ai/voice-selector/media/alice.mp3",
       },
       {
         path: "packages/ui/src/components/voice-selector/media/bill.mp3",
         type: "registry:file",
-        target: "components/sonojs/voice-selector/media/bill.mp3",
+        target: "components/ai/voice-selector/media/bill.mp3",
       },
       {
         path: "packages/ui/src/components/voice-selector/media/jessica.mp3",
         type: "registry:file",
-        target: "components/sonojs/voice-selector/media/jessica.mp3",
+        target: "components/ai/voice-selector/media/jessica.mp3",
       },
       {
         path: "packages/ui/src/components/voice-selector/media/lily.mp3",
         type: "registry:file",
-        target: "components/sonojs/voice-selector/media/lily.mp3",
+        target: "components/ai/voice-selector/media/lily.mp3",
       },
     ],
   },
@@ -23178,5 +23179,6 @@ export const registryItems = [
   ...registryItemsRaw,
   ...cursorRegistryItems,
   ...textRegistryItems,
+  ...aiExampleRegistryItems,
 ]
   .map(withSoftSurfaceCssVars)

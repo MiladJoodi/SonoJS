@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-03",
+  "type": "registry:component",
+  "title": "Sizes",
+  "description": "Compact and larger attachment layouts.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "attachment"
+  ],
+  "files": [
+    {
+      "path": "components/ai/attachment/attachment-03/attachment-03.tsx",
+      "type": "registry:component",
+      "content": "import { FileTextIcon } from \"lucide-react\"\n\nimport {\n  Attachment,\n  AttachmentContent,\n  AttachmentDescription,\n  AttachmentMedia,\n  AttachmentTitle,\n} from \"@/components/ui/attachment\"\n\nexport function AttachmentSizes() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-3\">\n      <Attachment size=\"default\" className=\"w-full\">\n        <AttachmentMedia>\n          <FileTextIcon />\n        </AttachmentMedia>\n        <AttachmentContent>\n          <AttachmentTitle>Default attachment</AttachmentTitle>\n          <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>\n        </AttachmentContent>\n      </Attachment>\n      <Attachment size=\"sm\" className=\"w-full\">\n        <AttachmentMedia>\n          <FileTextIcon />\n        </AttachmentMedia>\n        <AttachmentContent>\n          <AttachmentTitle>Small attachment</AttachmentTitle>\n          <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>\n        </AttachmentContent>\n      </Attachment>\n      <Attachment size=\"xs\" className=\"w-full\">\n        <AttachmentMedia>\n          <FileTextIcon />\n        </AttachmentMedia>\n        <AttachmentContent>\n          <AttachmentTitle>Extra small attachment</AttachmentTitle>\n        </AttachmentContent>\n      </Attachment>\n    </div>\n  )\n}\n",
+      "target": "components/ai/attachment/attachment-03/attachment-03.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

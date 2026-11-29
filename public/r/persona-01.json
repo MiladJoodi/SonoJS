@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "persona-01",
+  "type": "registry:component",
+  "title": "States",
+  "description": "Drive state between idle, listening, thinking, speaking, and asleep.",
+  "access": "public",
+  "dependencies": [
+    "@rive-app/react-webgl2",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "button-group",
+    "persona",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "components/ai/persona/persona-01/persona-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport type { LucideIcon } from \"lucide-react\"\nimport {\n  BrainIcon,\n  CircleIcon,\n  EyeClosedIcon,\n  MegaphoneIcon,\n  MicIcon,\n} from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\nimport type { PersonaState } from \"@/components/ai/persona\"\nimport { Persona } from \"@/components/ai/persona\"\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\n\nconst states: {\n  state: PersonaState\n  icon: LucideIcon\n  label: string\n}[] = [\n  { icon: CircleIcon, label: \"Idle\", state: \"idle\" },\n  { icon: MicIcon, label: \"Listening\", state: \"listening\" },\n  { icon: BrainIcon, label: \"Thinking\", state: \"thinking\" },\n  { icon: MegaphoneIcon, label: \"Speaking\", state: \"speaking\" },\n  { icon: EyeClosedIcon, label: \"Asleep\", state: \"asleep\" },\n]\n\nfunction StateButton({\n  state,\n  currentState,\n  onStateChange,\n}: {\n  state: (typeof states)[0]\n  currentState: PersonaState\n  onStateChange: (state: PersonaState) => void\n}) {\n  return (\n    <Tooltip>\n      <TooltipTrigger asChild>\n        <Button\n          type=\"button\"\n          onClick={() => onStateChange(state.state)}\n          size=\"icon-sm\"\n          variant={currentState === state.state ? \"default\" : \"outline\"}\n        >\n          <state.icon className=\"size-4\" />\n        </Button>\n      </TooltipTrigger>\n      <TooltipContent>{state.label}</TooltipContent>\n    </Tooltip>\n  )\n}\n\nexport function PersonaDefault() {\n  const [currentState, setCurrentState] =\n    React.useState<PersonaState>(\"idle\")\n\n  return (\n    <div className=\"flex w-full flex-col items-center justify-center gap-4 p-8\">\n      <Persona className=\"size-32\" state={currentState} variant=\"obsidian\" />\n\n      <ButtonGroup orientation=\"horizontal\">\n        {states.map((state) => (\n          <StateButton\n            key={state.state}\n            currentState={currentState}\n            onStateChange={setCurrentState}\n            state={state}\n          />\n        ))}\n      </ButtonGroup>\n    </div>\n  )\n}\n",
+      "target": "components/ai/persona/persona-01/persona-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

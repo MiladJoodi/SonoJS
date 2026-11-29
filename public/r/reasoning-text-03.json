@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-text-03",
+  "type": "registry:component",
+  "title": "Scramble",
+  "description": "Mono glyph decode into the next phrase - variant=\"scramble\".",
+  "access": "public",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "reasoning-text"
+  ],
+  "files": [
+    {
+      "path": "components/ai/reasoning-text/reasoning-text-03/reasoning-text-03.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport { ReasoningText } from \"@/components/ai/reasoning-text\"\n\nexport function ReasoningTextScramble() {\n  return (\n    <div className=\"flex justify-center py-8\">\n      <ReasoningText variant=\"scramble\" />\n    </div>\n  )\n}\n",
+      "target": "components/ai/reasoning-text/reasoning-text-03/reasoning-text-03.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

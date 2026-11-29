@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-rows-01",
+  "type": "registry:component",
+  "title": "Cards",
+  "description": "Separate elevated rows that auto-advance through running and completed states. Replay remounts the timeline.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "task-rows"
+  ],
+  "files": [
+    {
+      "path": "components/ai/task-rows/task-rows-01/task-rows-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcwIcon } from \"lucide-react\"\n\nimport { TaskRows } from \"@/components/ai/task-rows\"\n\nexport function TaskRowsCards() {\n  const [replay, setReplay] = React.useState(0)\n\n  return (\n    <div className=\"mx-auto flex w-full max-w-md flex-col gap-3\">\n      <TaskRows key={replay} variant=\"cards\" />\n      <button\n        type=\"button\"\n        onClick={() => setReplay((n) => n + 1)}\n        className=\"inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n      >\n        <RotateCcwIcon className=\"size-3.5\" />\n        Replay\n      </button>\n    </div>\n  )\n}\n",
+      "target": "components/ai/task-rows/task-rows-01/task-rows-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

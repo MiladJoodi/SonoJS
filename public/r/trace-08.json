@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-08",
+  "type": "registry:component",
+  "title": "Sources",
+  "description": "A collapsible summary whose detail is a nested Trace of link rows.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "components/ai/trace/trace-08/trace-08.tsx",
+      "type": "registry:component",
+      "content": "import { ArrowUpRightIcon, GlobeIcon } from \"lucide-react\"\n\nimport {\n  Trace,\n  TraceCollapsible,\n  TraceCollapsibleContent,\n  TraceCollapsibleTrigger,\n  TraceIcon,\n  TraceLine,\n  TraceTitle,\n} from \"@/components/ui/trace\"\n\nconst SOURCES = [\n  {\n    title: \"Install Astro | docs.astro.build\",\n    href: \"https://docs.astro.build\",\n  },\n  {\n    title: \"create-astro | npmjs.com\",\n    href: \"https://www.npmjs.com/package/create-astro\",\n  },\n  {\n    title: \"Settings: minimumReleaseAge | pnpm.io\",\n    href: \"https://pnpm.io/settings#minimumreleaseage\",\n  },\n]\n\nexport function TraceSources() {\n  return (\n    <Trace className=\"w-full max-w-md\">\n      <TraceCollapsible defaultOpen>\n        <TraceCollapsibleTrigger>\n          <TraceLine>\n            <TraceIcon>\n              <GlobeIcon />\n            </TraceIcon>\n            <TraceTitle>Used {SOURCES.length} sources</TraceTitle>\n          </TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <Trace>\n            {SOURCES.map((source) => (\n              <a\n                key={source.href}\n                href={source.href}\n                target=\"_blank\"\n                rel=\"noreferrer\"\n              >\n                <TraceLine>\n                  <TraceTitle>\n                    {source.title}\n                    <span className=\"sr-only\"> (opens in a new tab)</span>\n                  </TraceTitle>\n                  <TraceIcon>\n                    <ArrowUpRightIcon />\n                  </TraceIcon>\n                </TraceLine>\n              </a>\n            ))}\n          </Trace>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "target": "components/ai/trace/trace-08/trace-08.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

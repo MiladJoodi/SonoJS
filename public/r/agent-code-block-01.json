@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-code-block-01",
+  "type": "registry:component",
+  "title": "Streaming",
+  "description": "status=\"streaming\" shows Writing and auto-scrolls as tokens arrive. Replay remounts the stream.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "shiki"
+  ],
+  "registryDependencies": [
+    "agent-code",
+    "agent-code-block"
+  ],
+  "files": [
+    {
+      "path": "components/ai/agent-code-block/agent-code-block-01/agent-code-block-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcwIcon } from \"lucide-react\"\n\nimport { AgentCodeBlock } from \"@/components/ai/agent-code-block\"\n\nconst FULL = `const vendors = await loadVendors()\nconst ranked = vendors\n  .filter((v) => v.inStock)\n  .sort((a, b) => b.score - a.score)\n\nconsole.log(ranked.slice(0, 3))\n`\n\nexport function AgentCodeBlockStreaming() {\n  const [replay, setReplay] = React.useState(0)\n  const [code, setCode] = React.useState(\"\")\n  const [done, setDone] = React.useState(false)\n\n  React.useEffect(() => {\n    setCode(\"\")\n    setDone(false)\n    let i = 0\n    const id = window.setInterval(() => {\n      i += 3\n      setCode(FULL.slice(0, i))\n      if (i >= FULL.length) {\n        window.clearInterval(id)\n        setDone(true)\n      }\n    }, 40)\n    return () => window.clearInterval(id)\n  }, [replay])\n\n  return (\n    <div className=\"mx-auto flex min-h-[18rem] w-full max-w-lg flex-col gap-3\">\n      <AgentCodeBlock\n        filename=\"rank.ts\"\n        language=\"typescript\"\n        code={code || \" \"}\n        status={done ? \"complete\" : \"streaming\"}\n      />\n      {done ? (\n        <button\n          type=\"button\"\n          onClick={() => setReplay((n) => n + 1)}\n          className=\"inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n        >\n          <RotateCcwIcon className=\"size-3.5\" />\n          Replay\n        </button>\n      ) : null}\n    </div>\n  )\n}\n",
+      "target": "components/ai/agent-code-block/agent-code-block-01/agent-code-block-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

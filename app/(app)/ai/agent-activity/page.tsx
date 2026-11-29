@@ -1,12 +1,23 @@
+import * as React from "react"
+
+import { AgentActivitySteps } from "@/registry/ai/agent-activity/agent-activity-01/agent-activity-01"
+import { AgentActivitySearch } from "@/registry/ai/agent-activity/agent-activity-02/agent-activity-02"
+import { AgentActivityTools } from "@/registry/ai/agent-activity/agent-activity-03/agent-activity-03"
+import { AgentActivityComplete } from "@/registry/ai/agent-activity/agent-activity-04/agent-activity-04"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata(
@@ -16,7 +27,7 @@ export const metadata = aiDocsMetadata(
 
 const exampleDefs = [
   {
-    name: "agent-activity-steps",
+    name: "agent-activity-01",
     title: "Steps",
     description:
       "Streams `type: \"step\"` rows while `status=\"working\"`. Replay remounts the cycle.",
@@ -24,7 +35,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "agent-activity-search",
+    name: "agent-activity-02",
     title: "Search",
     description:
       "Web search query with result rows and a `moreCount` footer. Replay remounts.",
@@ -32,7 +43,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "agent-activity-tools",
+    name: "agent-activity-03",
     title: "Tools",
     description:
       "Read / edit / run tool rows with optional +/- line counts. Replay remounts.",
@@ -40,7 +51,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "agent-activity-complete",
+    name: "agent-activity-04",
     title: "Complete",
     description:
       '`status="complete"` collapses by default - click the summary to expand.',
@@ -49,25 +60,14 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import {
-  AgentActivity,
-  type AgentActivityItem,
-} from "@/components/sonojs/agent-activity"
+const previews = {
+  "agent-activity-01": AgentActivitySteps,
+  "agent-activity-02": AgentActivitySearch,
+  "agent-activity-03": AgentActivityTools,
+  "agent-activity-04": AgentActivityComplete,
+} as const
 
-const items: AgentActivityItem[] = [
-  { id: "1", type: "step", label: "Reading briefs", status: "complete" },
-  { id: "2", type: "step", label: "Writing report", status: "active" },
-]
-
-export function Example() {
-  return (
-    <AgentActivity items={items} status="working" />
-  )
-}`
-
-export default async function AgentActivityDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function AgentActivityDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -81,20 +81,33 @@ export default async function AgentActivityDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="agent-activity" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="agent-activity.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approval-card-01",
+  "type": "registry:component",
+  "title": "Questions",
+  "description": "Multi-step questions with checkboxes, radios, progress dots, and optional custom input.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "agent-disclosure",
+    "approval-card",
+    "button",
+    "checkbox"
+  ],
+  "files": [
+    {
+      "path": "components/ai/approval-card/approval-card-01/approval-card-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport {\n  ApprovalCard,\n  type ApprovalCardAnswers,\n  type ApprovalCardStatus,\n} from \"@/components/ai/approval-card\"\n\nconst QUESTIONS = [\n  {\n    id: \"scope\",\n    title: \"What should we change?\",\n    description: \"Pick the areas this agent is allowed to touch.\",\n    multiple: true,\n    options: [\n      { value: \"docs\", label: \"Documentation\" },\n      { value: \"ui\", label: \"UI components\" },\n      { value: \"cli\", label: \"CLI install path\" },\n    ],\n  },\n  {\n    id: \"risk\",\n    title: \"How careful should it be?\",\n    description: \"Single choice - advances automatically.\",\n    options: [\n      { value: \"strict\", label: \"Strict - ask before every write\" },\n      { value: \"balanced\", label: \"Balanced - ask on risky files\" },\n      { value: \"fast\", label: \"Fast - propose a full patch\" },\n    ],\n  },\n  {\n    id: \"note\",\n    title: \"Anything else?\",\n    description: \"Optional free-form note for the agent.\",\n    allowCustom: true,\n    customPlaceholder: \"Add context…\",\n  },\n]\n\nexport function ApprovalCardQuestions() {\n  const [status, setStatus] = React.useState<ApprovalCardStatus>(\"pending\")\n  const [answers, setAnswers] = React.useState<ApprovalCardAnswers>({})\n\n  return (\n    <div className=\"mx-auto w-full max-w-md\">\n      <ApprovalCard\n        title=\"Configure agent run\"\n        questions={QUESTIONS}\n        status={status}\n        answers={answers}\n        onAnswersChange={setAnswers}\n        onSubmit={() => setStatus(\"answered\")}\n        onDismiss={() => {\n          setStatus(\"pending\")\n          setAnswers({})\n        }}\n        result=\"Preferences saved for this run.\"\n      />\n    </div>\n  )\n}\n",
+      "target": "components/ai/approval-card/approval-card-01/approval-card-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

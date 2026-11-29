@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fluid-orb-02",
+  "type": "registry:component",
+  "title": "Color",
+  "description": "Tint the fluid with any hex via the color prop.",
+  "access": "member",
+  "dependencies": [],
+  "registryDependencies": [
+    "fluid-orb"
+  ],
+  "files": [
+    {
+      "path": "components/ai/fluid-orb/fluid-orb-02/fluid-orb-02.tsx",
+      "type": "registry:component",
+      "content": "import { FluidOrb } from \"@/components/ai/fluid-orb\"\n\nexport function FluidOrbColor() {\n  return (\n    <div className=\"flex w-full flex-wrap items-center justify-center gap-8 py-8\">\n      <FluidOrb size={120} color=\"#1A73F2\" aria-hidden />\n      <FluidOrb size={120} color=\"#7C3AED\" aria-hidden />\n      <FluidOrb size={120} color=\"#059669\" aria-hidden />\n      <FluidOrb size={120} color=\"#EA580C\" aria-hidden />\n    </div>\n  )\n}\n",
+      "target": "components/ai/fluid-orb/fluid-orb-02/fluid-orb-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "persona-02",
+  "type": "registry:component",
+  "title": "Variants",
+  "description": "variant picks the Rive visual: obsidian, command, glint, halo, mana, or opal.",
+  "access": "public",
+  "dependencies": [
+    "@rive-app/react-webgl2"
+  ],
+  "registryDependencies": [
+    "persona"
+  ],
+  "files": [
+    {
+      "path": "components/ai/persona/persona-02/persona-02.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport type { PersonaVariant } from \"@/components/ai/persona\"\nimport { Persona } from \"@/components/ai/persona\"\n\nconst variants: PersonaVariant[] = [\n  \"obsidian\",\n  \"command\",\n  \"glint\",\n  \"halo\",\n  \"mana\",\n  \"opal\",\n]\n\nexport function PersonaVariants() {\n  return (\n    <div className=\"flex w-full flex-wrap items-center justify-center gap-6 p-8\">\n      {variants.map((variant) => (\n        <div\n          key={variant}\n          className=\"flex flex-col items-center gap-2\"\n        >\n          <Persona className=\"size-20\" state=\"idle\" variant={variant} />\n          <span className=\"text-caption capitalize text-muted-foreground\">\n            {variant}\n          </span>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "target": "components/ai/persona/persona-02/persona-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

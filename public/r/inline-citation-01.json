@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inline-citation-01",
+  "type": "registry:component",
+  "title": "Default",
+  "description": "Hover the citation pill to browse sources in a carousel with title, URL, and description.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "inline-citation"
+  ],
+  "files": [
+    {
+      "path": "components/ai/inline-citation/inline-citation-01/inline-citation-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport {\n  InlineCitation,\n  InlineCitationCard,\n  InlineCitationCardBody,\n  InlineCitationCardTrigger,\n  InlineCitationCarousel,\n  InlineCitationCarouselContent,\n  InlineCitationCarouselHeader,\n  InlineCitationCarouselIndex,\n  InlineCitationCarouselItem,\n  InlineCitationCarouselNext,\n  InlineCitationCarouselPrev,\n  InlineCitationSource,\n  InlineCitationText,\n} from \"@/components/ai/inline-citation\"\n\nconst citation = {\n  sources: [\n    {\n      description:\n        \"A comprehensive study on the recent developments in natural language processing technologies and their applications.\",\n      title: \"Advances in Natural Language Processing\",\n      url: \"https://example.com/nlp-advances\",\n    },\n    {\n      description:\n        \"An overview of the most significant machine learning breakthroughs in the past year.\",\n      title: \"Breakthroughs in Machine Learning\",\n      url: \"https://mlnews.org/breakthroughs\",\n    },\n    {\n      description:\n        \"A report on how artificial intelligence is transforming healthcare and diagnostics.\",\n      title: \"AI in Healthcare: Current Trends\",\n      url: \"https://healthai.com/trends\",\n    },\n    {\n      description:\n        \"A discussion on the ethical considerations and challenges in the development of AI.\",\n      title: \"Ethics of Artificial Intelligence\",\n      url: \"https://aiethics.org/overview\",\n    },\n    {\n      description:\n        \"Insights into the technical challenges and solutions for scaling deep learning architectures.\",\n      title: \"Scaling Deep Learning Models\",\n      url: \"https://deeplearninghub.com/scaling-models\",\n    },\n    {\n      description:\n        \"A summary of the latest benchmarks and evaluation metrics for natural language understanding systems.\",\n      title: \"Natural Language Understanding Benchmarks\",\n      url: \"https://nlubenchmarks.com/latest\",\n    },\n  ],\n  text: \"The technology continues to evolve rapidly, with new breakthroughs being announced regularly\",\n}\n\nexport function InlineCitationDefault() {\n  return (\n    <p className=\"max-w-2xl text-sm leading-relaxed\">\n      According to recent studies, artificial intelligence has shown remarkable\n      progress in natural language processing.{\" \"}\n      <InlineCitation>\n        <InlineCitationText>{citation.text}</InlineCitationText>\n        <InlineCitationCard>\n          <InlineCitationCardTrigger\n            sources={citation.sources.map((source) => source.url)}\n          />\n          <InlineCitationCardBody>\n            <InlineCitationCarousel>\n              <InlineCitationCarouselHeader>\n                <InlineCitationCarouselPrev />\n                <InlineCitationCarouselNext />\n                <InlineCitationCarouselIndex />\n              </InlineCitationCarouselHeader>\n              <InlineCitationCarouselContent>\n                {citation.sources.map((source) => (\n                  <InlineCitationCarouselItem key={source.url}>\n                    <InlineCitationSource\n                      description={source.description}\n                      title={source.title}\n                      url={source.url}\n                    />\n                  </InlineCitationCarouselItem>\n                ))}\n              </InlineCitationCarouselContent>\n            </InlineCitationCarousel>\n          </InlineCitationCardBody>\n        </InlineCitationCard>\n      </InlineCitation>\n      .\n    </p>\n  )\n}\n",
+      "target": "components/ai/inline-citation/inline-citation-01/inline-citation-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

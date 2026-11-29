@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-activity-2-01",
+  "type": "registry:component",
+  "title": "Steps",
+  "description": "Auto-advancing checklist with a shimmer status and expandable timeline. Replay remounts the stage cycle.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "agent-activity-2"
+  ],
+  "files": [
+    {
+      "path": "components/ai/agent-activity-2/agent-activity-2-01/agent-activity-2-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcwIcon } from \"lucide-react\"\n\nimport { AgentActivity2 } from \"@/components/ai/agent-activity-2\"\n\nexport function AgentActivity2Steps() {\n  const [replay, setReplay] = React.useState(0)\n\n  return (\n    <div className=\"mx-auto flex w-full max-w-md flex-col gap-3\">\n      <AgentActivity2 key={replay} variant=\"steps\" />\n      <button\n        type=\"button\"\n        onClick={() => setReplay((n) => n + 1)}\n        className=\"inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n      >\n        <RotateCcwIcon className=\"size-3.5\" />\n        Replay\n      </button>\n    </div>\n  )\n}\n",
+      "target": "components/ai/agent-activity-2/agent-activity-2-01/agent-activity-2-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

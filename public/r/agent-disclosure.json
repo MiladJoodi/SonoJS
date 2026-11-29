@@ -12,10 +12,10 @@
   ],
   "files": [
     {
-      "path": "components/sonojs/agent-disclosure.tsx",
+      "path": "components/ai/agent-disclosure/index.tsx",
       "type": "registry:ui",
       "content": "\"use client\"\n\nimport { motion, type HTMLMotionProps, useReducedMotion } from \"motion/react\"\nimport type { CSSProperties } from \"react\"\n\nimport { EASE_OUT } from \"@/lib/ease\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface AgentDisclosureProps\n  extends Omit<HTMLMotionProps<\"div\">, \"animate\" | \"initial\"> {\n  open: boolean\n  openHeight?: CSSProperties[\"height\"]\n}\n\n/** Shared transform-only reveal for collapsible agent content. */\nexport function AgentDisclosure({\n  open,\n  openHeight = \"auto\",\n  className,\n  style,\n  transition,\n  ...props\n}: AgentDisclosureProps) {\n  const reduce = useReducedMotion() ?? false\n\n  return (\n    <motion.div\n      {...props}\n      aria-hidden={!open}\n      inert={!open}\n      initial={false}\n      animate={\n        reduce\n          ? { opacity: open ? 1 : 0 }\n          : {\n              opacity: open ? 1 : 0,\n              clipPath: open ? \"inset(0 0 0% 0)\" : \"inset(0 0 100% 0)\",\n              y: open ? 0 : -4,\n            }\n      }\n      transition={\n        transition ?? {\n          duration: reduce ? 0 : open ? 0.22 : 0.14,\n          ease: EASE_OUT,\n        }\n      }\n      className={cn(\"overflow-hidden\", className)}\n      style={{\n        ...style,\n        height: open ? openHeight : 0,\n        pointerEvents: open ? undefined : \"none\",\n        transformOrigin: \"top\",\n      }}\n    />\n  )\n}\n",
-      "target": "components/sonojs/agent-disclosure.tsx"
+      "target": "components/ai/agent-disclosure/index.tsx"
     },
     {
       "path": "lib/ease.ts",
@@ -24,6 +24,6 @@
       "target": "lib/ease.ts"
     }
   ],
-  "version": "0.1.0+6c2269d35fd5",
-  "generatedAt": "2026-11-28T18:33:36.529Z"
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
 }

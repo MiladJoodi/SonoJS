@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-06",
+  "type": "registry:component",
+  "title": "Link",
+  "description": "Wrap a TraceLine in an anchor; add an arrow icon and sr-only new-tab note.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "components/ai/trace/trace-06/trace-06.tsx",
+      "type": "registry:component",
+      "content": "import { ArrowUpRightIcon, ChevronRightIcon, FileTextIcon } from \"lucide-react\"\n\nimport {\n  Trace,\n  TraceIcon,\n  TraceLine,\n  TraceTitle,\n} from \"@/components/ui/trace\"\n\nexport function TraceLink() {\n  return (\n    <Trace className=\"w-full max-w-md\">\n      <TraceLine>\n        <TraceIcon>\n          <FileTextIcon />\n        </TraceIcon>\n        <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>\n        <TraceIcon>\n          <ChevronRightIcon className=\"icon-dir\" />\n        </TraceIcon>\n      </TraceLine>\n      <a\n        href=\"https://docs.astro.build\"\n        target=\"_blank\"\n        rel=\"noreferrer\"\n      >\n        <TraceLine>\n          <TraceTitle>\n            Install Astro | docs.astro.build\n            <span className=\"sr-only\"> (opens in a new tab)</span>\n          </TraceTitle>\n          <TraceIcon>\n            <ArrowUpRightIcon />\n          </TraceIcon>\n        </TraceLine>\n      </a>\n    </Trace>\n  )\n}\n",
+      "target": "components/ai/trace/trace-06/trace-06.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading-states-01",
+  "type": "registry:component",
+  "title": "Drive",
+  "description": "Chevron pixel wave - variant=\"drive\" (default).",
+  "access": "public",
+  "dependencies": [],
+  "registryDependencies": [
+    "loading-states"
+  ],
+  "files": [
+    {
+      "path": "components/ai/loading-states/loading-states-01/loading-states-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport { LoadingState } from \"@/components/ai/loading-states\"\n\nexport function LoadingStatesDrive() {\n  return (\n    <div className=\"flex justify-center py-8\">\n      <LoadingState variant=\"drive\" label=\"Working\" />\n    </div>\n  )\n}\n",
+      "target": "components/ai/loading-states/loading-states-01/loading-states-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

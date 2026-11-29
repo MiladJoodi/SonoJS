@@ -1,12 +1,22 @@
+import * as React from "react"
+
+import { ReasoningTextCascade } from "@/registry/ai/reasoning-text/reasoning-text-01/reasoning-text-01"
+import { ReasoningTextSwap } from "@/registry/ai/reasoning-text/reasoning-text-02/reasoning-text-02"
+import { ReasoningTextScramble } from "@/registry/ai/reasoning-text/reasoning-text-03/reasoning-text-03"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata(
@@ -16,45 +26,33 @@ export const metadata = aiDocsMetadata(
 
 const exampleDefs = [
   {
-    name: "reasoning-text-cascade",
+    name: "reasoning-text-01",
     title: "Cascade",
     description:
       'Per-character spring enter/exit - `variant="cascade"` (default).',
     npmRequires: ["motion"],
   },
   {
-    name: "reasoning-text-swap",
+    name: "reasoning-text-02",
     title: "Swap",
     description: 'Whole-phrase fade/slide - `variant="swap"`.',
     npmRequires: ["motion"],
   },
   {
-    name: "reasoning-text-scramble",
+    name: "reasoning-text-03",
     title: "Scramble",
     description: 'Mono glyph decode into the next phrase - `variant="scramble"`.',
     npmRequires: ["motion"],
   },
 ]
 
-const usageSource = `import { ReasoningText } from "@/components/sonojs/reasoning-text"
+const previews = {
+  "reasoning-text-01": ReasoningTextCascade,
+  "reasoning-text-02": ReasoningTextSwap,
+  "reasoning-text-03": ReasoningTextScramble,
+} as const
 
-export function Example() {
-  return (
-    <ReasoningText
-      variant="cascade"
-      phrases={[
-        "Thinking",
-        "Reading the context",
-        "Connecting the details",
-        "Forming a response",
-      ]}
-    />
-  )
-}`
-
-export default async function ReasoningTextDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function ReasoningTextDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -68,20 +66,33 @@ export default async function ReasoningTextDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="reasoning-text" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="reasoning-text.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

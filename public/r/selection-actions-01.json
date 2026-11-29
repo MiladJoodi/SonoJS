@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "selection-actions-01",
+  "type": "registry:component",
+  "title": "Default",
+  "description": "Highlight a selection, then Explain / Improve / expand / custom prompt. Demo runs idle → thinking → result once per action.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "selection-actions"
+  ],
+  "files": [
+    {
+      "path": "components/ai/selection-actions/selection-actions-01/selection-actions-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport { SelectionActions } from \"@/components/ai/selection-actions\"\n\nexport function SelectionActionsDefault() {\n  return (\n    <div className=\"flex justify-center px-4 py-10\">\n      <SelectionActions />\n    </div>\n  )\n}\n",
+      "target": "components/ai/selection-actions/selection-actions-01/selection-actions-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

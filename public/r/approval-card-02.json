@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approval-card-02",
+  "type": "registry:component",
+  "title": "Basic",
+  "description": "Approve, request changes, or reject a proposed agent action. Settled states collapse via AgentDisclosure.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "agent-disclosure",
+    "approval-card",
+    "button",
+    "checkbox"
+  ],
+  "files": [
+    {
+      "path": "components/ai/approval-card/approval-card-02/approval-card-02.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport {\n  ApprovalCard,\n  type ApprovalCardStatus,\n} from \"@/components/ai/approval-card\"\n\nexport function ApprovalCardDefault() {\n  const [status, setStatus] = React.useState<ApprovalCardStatus>(\"pending\")\n\n  return (\n    <div className=\"mx-auto w-full max-w-md\">\n      <ApprovalCard\n        title=\"Deploy schema migration\"\n        description=\"Apply the pending users.role enum change to production. This cannot be rolled back automatically.\"\n        status={status}\n        onApprove={() => setStatus(\"approved\")}\n        onRequestChanges={() => setStatus(\"changes-requested\")}\n        onReject={() => setStatus(\"rejected\")}\n        onDismiss={() => setStatus(\"pending\")}\n        result={\n          status === \"approved\"\n            ? \"Migration queued for production.\"\n            : status === \"changes-requested\"\n              ? \"Waiting for an updated plan.\"\n              : status === \"rejected\"\n                ? \"Deployment cancelled.\"\n                : undefined\n        }\n      />\n    </div>\n  )\n}\n",
+      "target": "components/ai/approval-card/approval-card-02/approval-card-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fluid-orb-01",
+  "type": "registry:component",
+  "title": "Basic",
+  "description": "A WebGL fluid orb for AI idle and thinking states. Respects prefers-reduced-motion.",
+  "access": "member",
+  "dependencies": [],
+  "registryDependencies": [
+    "fluid-orb"
+  ],
+  "files": [
+    {
+      "path": "components/ai/fluid-orb/fluid-orb-01/fluid-orb-01.tsx",
+      "type": "registry:component",
+      "content": "import { FluidOrb } from \"@/components/ai/fluid-orb\"\n\nexport function FluidOrbDefault() {\n  return (\n    <div className=\"flex w-full items-center justify-center py-8\">\n      <FluidOrb size={160} aria-hidden />\n    </div>\n  )\n}\n",
+      "target": "components/ai/fluid-orb/fluid-orb-01/fluid-orb-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

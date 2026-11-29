@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thinking-orbs-04",
+  "type": "registry:component",
+  "title": "Connecting",
+  "description": "Constellation wires itself with packets on the edges - state=\"connecting\".",
+  "access": "member",
+  "dependencies": [],
+  "registryDependencies": [
+    "thinking-orbs"
+  ],
+  "files": [
+    {
+      "path": "components/ai/thinking-orbs/thinking-orbs-04/thinking-orbs-04.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport { ThinkingOrb } from \"@/components/ai/thinking-orbs\"\n\nexport function ThinkingOrbsConnecting() {\n  return (\n    <div className=\"flex items-center justify-center px-8 py-10\">\n      <div className=\"origin-center scale-[1.5]\">\n        <ThinkingOrb state=\"connecting\" size={64} />\n      </div>\n    </div>\n  )\n}\n",
+      "target": "components/ai/thinking-orbs/thinking-orbs-04/thinking-orbs-04.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

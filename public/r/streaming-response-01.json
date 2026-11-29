@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-response-01",
+  "type": "registry:component",
+  "title": "Streaming",
+  "description": "Tokens stream in while status=\"streaming\", then actions and sources appear. Replay remounts.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "agent-disclosure",
+    "citations",
+    "streaming-response"
+  ],
+  "files": [
+    {
+      "path": "components/ai/streaming-response/streaming-response-01/streaming-response-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcwIcon } from \"lucide-react\"\n\nimport { citationIcons } from \"@/components/ai/citations\"\nimport {\n  StreamingResponse,\n  type StreamingResponseStatus,\n} from \"@/components/ai/streaming-response\"\n\nconst FULL =\n  \"Peach and apricot lead summer stone-fruit demand. Check cone inventory before promoting a waffle-bowl special - Joy Cone and The Konery both ship fast.\"\n\nconst SOURCES = [\n  {\n    id: \"wiki\",\n    title: \"Ice cream\",\n    domain: \"wikipedia.org\",\n    url: \"#response-source-wiki\",\n    icon: citationIcons.wiki,\n  },\n  {\n    id: \"seriouseats\",\n    title: \"The Science of the Best Chocolate Ice Cream\",\n    domain: \"seriouseats.com\",\n    url: \"#response-source-seriouseats\",\n    icon: citationIcons.seriouseats,\n  },\n]\n\nexport function StreamingResponseDefault() {\n  const [replay, setReplay] = React.useState(0)\n  const [text, setText] = React.useState(\"\")\n  const [status, setStatus] =\n    React.useState<StreamingResponseStatus>(\"streaming\")\n  const done = status === \"complete\"\n\n  React.useEffect(() => {\n    setText(\"\")\n    setStatus(\"streaming\")\n    let i = 0\n    const id = window.setInterval(() => {\n      i += 4\n      setText(FULL.slice(0, i))\n      if (i >= FULL.length) {\n        window.clearInterval(id)\n        window.setTimeout(() => setStatus(\"complete\"), 280)\n      }\n    }, 28)\n    return () => window.clearInterval(id)\n  }, [replay])\n\n  return (\n    <div className=\"mx-auto flex min-h-[20rem] w-full max-w-lg flex-col gap-3\">\n      <StreamingResponse\n        key={replay}\n        status={status}\n        copyText={FULL}\n        sources={done ? SOURCES : []}\n        defaultSourcesOpen\n        onRetry={() => setReplay((n) => n + 1)}\n      >\n        <p>{text || \"\\u00a0\"}</p>\n      </StreamingResponse>\n      <button\n        type=\"button\"\n        onClick={() => setReplay((n) => n + 1)}\n        tabIndex={done ? undefined : -1}\n        aria-hidden={!done}\n        className={\n          done\n            ? \"inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n            : \"invisible pointer-events-none inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n        }\n      >\n        <RotateCcwIcon className=\"size-3.5\" />\n        Replay\n      </button>\n    </div>\n  )\n}\n",
+      "target": "components/ai/streaming-response/streaming-response-01/streaming-response-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

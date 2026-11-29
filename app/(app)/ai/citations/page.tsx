@@ -1,19 +1,28 @@
+import * as React from "react"
+
+import { CitationsDefault } from "@/registry/ai/citations/citations-01/citations-01"
+import { CitationsStack } from "@/registry/ai/citations/citations-02/citations-02"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata("citations", "Citations")
 
 const exampleDefs = [
   {
-    name: "citations-default",
+    name: "citations-01",
     title: "Inline + disclosure",
     description:
       "Superscript `Citation` markers jump into a live `Sources` list with local favicons. Replay remounts.",
@@ -21,7 +30,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "citations-stack",
+    name: "citations-02",
     title: "Stack + list",
     description:
       "`CitationStack` overlapping marks plus `CitationList` - same pattern under a streaming reply.",
@@ -30,41 +39,12 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import {
-  Citation,
-  Citations,
-  citationIcons,
-} from "@/components/sonojs/citations"
+const previews = {
+  "citations-01": CitationsDefault,
+  "citations-02": CitationsStack,
+} as const
 
-const PREFIX = "answer"
-
-export function Example() {
-  return (
-    <>
-      <p>
-        Peach leads summer demand
-        <Citation citationId="wiki" index={1} idPrefix={PREFIX} />.
-      </p>
-      <Citations
-        idPrefix={PREFIX}
-        defaultOpen
-        citations={[
-          {
-            id: "wiki",
-            title: "Ice cream",
-            domain: "wikipedia.org",
-            url: "#answer-wiki",
-            icon: citationIcons.wiki,
-          },
-        ]}
-      />
-    </>
-  )
-}`
-
-export default async function CitationsDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function CitationsDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -78,16 +58,33 @@ export default async function CitationsDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="citations" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource title="citations.tsx" lang="tsx" code={usageSource} />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

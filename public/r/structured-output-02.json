@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "structured-output-02",
+  "type": "registry:component",
+  "title": "Custom rows",
+  "description": "Pass rows to compare any models - icons resolve from the model name prefix.",
+  "access": "public",
+  "dependencies": [],
+  "registryDependencies": [
+    "structured-output"
+  ],
+  "files": [
+    {
+      "path": "components/ai/structured-output/structured-output-02/structured-output-02.tsx",
+      "type": "registry:component",
+      "content": "import { DataTable } from \"@/components/ai/structured-output\"\n\nexport function StructuredOutputCustom() {\n  return (\n    <div className=\"mx-auto flex w-full max-w-xl justify-center py-4\">\n      <DataTable\n        rows={[\n          { model: \"gpt-4.1\", context: \"1M\", price: \"$2.00\" },\n          { model: \"claude-4\", context: \"200k\", price: \"$3.00\" },\n          { model: \"llama-4\", context: \"128k\", price: \"$0.40\" },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "target": "components/ai/structured-output/structured-output-02/structured-output-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

@@ -1,19 +1,27 @@
+import * as React from "react"
+
+import { MicSelectorDefault } from "@/registry/ai/mic-selector/mic-selector-01/mic-selector-01"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata("mic-selector", "Mic Selector")
 
 const exampleDefs = [
   {
-    name: "mic-selector-default",
+    name: "mic-selector-01",
     title: "Default",
     description:
       "Popover list of audio inputs. Opening requests mic permission so device names resolve.",
@@ -22,44 +30,11 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import {
-  MicSelector,
-  MicSelectorContent,
-  MicSelectorEmpty,
-  MicSelectorInput,
-  MicSelectorItem,
-  MicSelectorLabel,
-  MicSelectorList,
-  MicSelectorTrigger,
-  MicSelectorValue,
-} from "@/components/sonojs/mic-selector"
+const previews = {
+  "mic-selector-01": MicSelectorDefault,
+} as const
 
-export function Example() {
-  return (
-    <MicSelector>
-      <MicSelectorTrigger className="w-full max-w-sm">
-        <MicSelectorValue />
-      </MicSelectorTrigger>
-      <MicSelectorContent>
-        <MicSelectorInput />
-        <MicSelectorEmpty />
-        <MicSelectorList>
-          {(devices) =>
-            devices.map((device) => (
-              <MicSelectorItem key={device.deviceId} value={device.deviceId}>
-                <MicSelectorLabel device={device} />
-              </MicSelectorItem>
-            ))
-          }
-        </MicSelectorList>
-      </MicSelectorContent>
-    </MicSelector>
-  )
-}`
-
-export default async function MicSelectorDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function MicSelectorDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -73,20 +48,33 @@ export default async function MicSelectorDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="mic-selector" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="mic-selector.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

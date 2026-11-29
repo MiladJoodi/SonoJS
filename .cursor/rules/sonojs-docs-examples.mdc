@@ -1,10 +1,16 @@
 ---
 description: Docs example titles + short descriptions above the preview player
-globs: app/(app)/docs/**/*.tsx
+globs: app/(app)/docs/**/*.tsx, app/(app)/ai/**/*.tsx
 alwaysApply: false
 ---
 
 # SonoJS docs examples - title + description
+
+## `/ai` catalog (block-style)
+
+AI component pages use stacked **`AiExample`** sections (block-style chrome). Registry slug / CLI / toolbar use **`{parent}-01`, `{parent}-02`, …** (like blocks), not semantic suffixes; human titles stay in `h2`. Install: `npx … add <parent>-01` → `components/ai/<parent>/<parent>-01/<parent>-01.tsx` (category folder; each demo in its subfolder; UI primitives in `components/ai/<name>/`, not loose `.tsx` at `components/ai/` root). Author: `registry/ai/<parent>/<parent>-01/<parent>-01.tsx` (each demo in its own subfolder under the category; multi-file demos colocate in that subfolder). **Code** tab: `buildAiExampleUsage` → **Usage** (`app/page.tsx`) + install Command/Manual (full example file under Manual). Shared **Props** stay at the bottom. Author `exampleDefs` + explicit preview imports per page (`withVariantCode` for usage source).
+
+## `/docs/components` (tabbed preview)
 
 Every variant in `ComponentVariantPreview` should read like a small docs section (same idea as common component-kit docs): a clear **title**, then **one short sentence**, then the player.
 

@@ -1,1 +1,0 @@
-export { VoiceSelectorDefault } from "./default"

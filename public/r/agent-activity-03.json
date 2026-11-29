@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-activity-03",
+  "type": "registry:component",
+  "title": "Tools",
+  "description": "Read / edit / run tool rows with optional +/- line counts. Replay remounts.",
+  "access": "member",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "agent-activity",
+    "agent-disclosure"
+  ],
+  "files": [
+    {
+      "path": "components/ai/agent-activity/agent-activity-03/agent-activity-03.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcwIcon } from \"lucide-react\"\n\nimport {\n  AgentActivity,\n  type AgentActivityItem,\n  type AgentActivityStatus,\n} from \"@/components/ai/agent-activity\"\n\nconst TOOLS: AgentActivityItem[] = [\n  {\n    id: \"t1\",\n    type: \"tool\",\n    action: \"read\",\n    target: \"inventory/cones.json\",\n  },\n  {\n    id: \"t2\",\n    type: \"tool\",\n    action: \"edit\",\n    target: \"menu/summer.md\",\n    additions: 18,\n    deletions: 3,\n  },\n  {\n    id: \"t3\",\n    type: \"tool\",\n    action: \"run\",\n    target: \"npm run check:menu\",\n  },\n]\n\nexport function AgentActivityTools() {\n  const [replay, setReplay] = React.useState(0)\n  const [items, setItems] = React.useState<AgentActivityItem[]>([])\n  const [status, setStatus] =\n    React.useState<AgentActivityStatus>(\"working\")\n\n  React.useEffect(() => {\n    setItems([])\n    setStatus(\"working\")\n    let i = 0\n    let timeout = 0\n\n    const advance = () => {\n      if (i >= TOOLS.length) {\n        setStatus(\"complete\")\n        return\n      }\n      const next = TOOLS[i]!\n      i += 1\n      setItems((prev) => [...prev, next])\n      timeout = window.setTimeout(advance, 850)\n    }\n\n    timeout = window.setTimeout(advance, 500)\n    return () => window.clearTimeout(timeout)\n  }, [replay])\n\n  return (\n    <div className=\"mx-auto flex w-full max-w-md flex-col gap-3 py-6\">\n      <AgentActivity\n        key={replay}\n        items={items}\n        status={status}\n        contentType=\"tool\"\n        collapseOnComplete={false}\n        defaultOpen\n      />\n      {status === \"complete\" ? (\n        <button\n          type=\"button\"\n          onClick={() => setReplay((n) => n + 1)}\n          className=\"inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n        >\n          <RotateCcwIcon className=\"size-3.5\" />\n          Replay\n        </button>\n      ) : null}\n    </div>\n  )\n}\n",
+      "target": "components/ai/agent-activity/agent-activity-03/agent-activity-03.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

@@ -1,1 +1,0 @@
-export { MicSelectorDefault } from "./default"

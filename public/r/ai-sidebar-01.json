@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-sidebar-01",
+  "type": "registry:component",
+  "title": "Expanded",
+  "description": "Brand header, new chat, quick nav, searchable history with pin/rename/delete, and a profile footer.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "ai-sidebar",
+    "avatar",
+    "button",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "components/ai/ai-sidebar/ai-sidebar-01/ai-sidebar-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { AiSidebar } from \"@/components/ai/ai-sidebar\"\n\nexport function AiSidebarDefault() {\n  const [collapsed, setCollapsed] = React.useState(false)\n  const [activeChatId, setActiveChatId] = React.useState(\"chat-1\")\n  const [groups, setGroups] = React.useState(() => [\n    {\n      category: \"Recents\",\n      items: [\n        { id: \"chat-1\", title: \"CSS Position Concept Reel\", pinned: true },\n        { id: \"chat-2\", title: \"Cross-posting Monetization Clarity\" },\n        { id: \"chat-3\", title: \"Flexbox Grid Learning Tool\" },\n        { id: \"chat-4\", title: \"Professional Video Creation\" },\n        { id: \"chat-5\", title: \"Shader Compilation Error Fix\" },\n        { id: \"chat-6\", title: \"Installation Guide\" },\n      ],\n    },\n  ])\n\n  return (\n    <div className=\"mx-auto flex h-[36rem] w-full max-w-3xl overflow-hidden rounded-[12px] border border-border/70 bg-canvas\">\n      <AiSidebar\n        brandName=\"Sono\"\n        collapsed={collapsed}\n        activeChatId={activeChatId}\n        chatHistoryGroups={groups}\n        user={{ name: \"Alex Rivera\", email: \"alex@example.com\", plan: \"Free\" }}\n        onToggleCollapse={() => setCollapsed((v) => !v)}\n        onNewChat={() => {\n          const id = `chat-${Date.now()}`\n          setGroups((prev) => [\n            {\n              ...prev[0],\n              items: [\n                { id, title: \"Untitled chat\" },\n                ...prev[0].items,\n              ],\n            },\n          ])\n          setActiveChatId(id)\n        }}\n        onSelectChat={setActiveChatId}\n        onPinChat={(id) => {\n          setGroups((prev) =>\n            prev.map((group) => ({\n              ...group,\n              items: group.items.map((item) =>\n                item.id === id ? { ...item, pinned: !item.pinned } : item\n              ),\n            }))\n          )\n        }}\n        onRenameChat={(id, title) => {\n          setGroups((prev) =>\n            prev.map((group) => ({\n              ...group,\n              items: group.items.map((item) =>\n                item.id === id ? { ...item, title } : item\n              ),\n            }))\n          )\n        }}\n        onDeleteChat={(id) => {\n          setGroups((prev) =>\n            prev.map((group) => ({\n              ...group,\n              items: group.items.filter((item) => item.id !== id),\n            }))\n          )\n        }}\n      />\n      <div className=\"hidden flex-1 items-center justify-center p-8 text-sm text-muted-foreground sm:flex\">\n        Chat canvas\n      </div>\n    </div>\n  )\n}\n",
+      "target": "components/ai/ai-sidebar/ai-sidebar-01/ai-sidebar-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

@@ -1,12 +1,20 @@
+import * as React from "react"
+
+import { SelectionActionsDefault } from "@/registry/ai/selection-actions/selection-actions-01/selection-actions-01"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata(
@@ -16,7 +24,7 @@ export const metadata = aiDocsMetadata(
 
 const exampleDefs = [
   {
-    name: "selection-actions-default",
+    name: "selection-actions-01",
     title: "Default",
     description:
       "Highlight a selection, then Explain / Improve / expand / custom prompt. Demo runs idle → thinking → result once per action.",
@@ -24,21 +32,11 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import { SelectionActions } from "@/components/sonojs/selection-actions"
+const previews = {
+  "selection-actions-01": SelectionActionsDefault,
+} as const
 
-export function Example() {
-  return (
-    <SelectionActions
-      leadingText="Pistachio holds the top slot all weekend. "
-      selection="Churn it first thing Saturday…"
-      result="Churn pistachio first thing Saturday…"
-    />
-  )
-}`
-
-export default async function SelectionActionsDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function SelectionActionsDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -52,20 +50,33 @@ export default async function SelectionActionsDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="selection-actions" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="selection-actions.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

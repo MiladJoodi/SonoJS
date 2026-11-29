@@ -1,7 +1,10 @@
+import { existsSync } from "node:fs"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 
 import type { VariantExample } from "@/components/docs/variant-preview"
+import { aiExampleParentSlug } from "@/lib/ai-example-parent-slug"
+import { aiNumberedExampleFilePath } from "@/lib/ai-example-page-sources"
 import { highlightCode } from "@/lib/highlight-code"
 import { rewriteConsumerImports } from "../scripts/rewrite-consumer-imports.mjs"
 
@@ -166,6 +169,19 @@ function exampleSlug(folder: string): string {
 }
 
 function exampleFilePath(exampleName: string): string | null {
+  if (/^[a-z0-9-]+-\d{2}$/.test(exampleName)) {
+    const parent = aiExampleParentSlug(exampleName)
+    const numbered = path.join(
+      process.cwd(),
+      "registry",
+      "ai",
+      parent,
+      exampleName,
+      `${exampleName}.tsx`
+    )
+    if (existsSync(numbered)) return numbered
+  }
+
   const foldersBySlugLength = [...EXAMPLE_FOLDERS].sort(
     (a, b) => exampleSlug(b).length - exampleSlug(a).length
   )
@@ -202,7 +218,9 @@ export async function withVariantCode(
 ): Promise<VariantExample[]> {
   return Promise.all(
     examples.map(async (item) => {
-      const filePath = exampleFilePath(item.name)
+      const filePath =
+        exampleFilePath(item.name) ??
+        aiNumberedExampleFilePath(item.name)
       if (!filePath) {
         return item
       }

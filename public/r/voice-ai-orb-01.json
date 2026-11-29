@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "voice-ai-orb-01",
+  "type": "registry:component",
+  "title": "Listening",
+  "description": "Mic-active idle. Use the control bar or pass defaultState.",
+  "access": "member",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "voice-ai-orb"
+  ],
+  "files": [
+    {
+      "path": "components/ai/voice-ai-orb/voice-ai-orb-01/voice-ai-orb-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport { VoiceAiOrb } from \"@/components/ai/voice-ai-orb\"\n\nexport function VoiceAiOrbListening() {\n  return (\n    <div className=\"flex w-full justify-center py-6\">\n      <VoiceAiOrb defaultState=\"listening\" />\n    </div>\n  )\n}\n",
+      "target": "components/ai/voice-ai-orb/voice-ai-orb-01/voice-ai-orb-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-generation-2-02",
+  "type": "registry:component",
+  "title": "Revealed",
+  "description": "Same orb without a caption and a shorter estimatedDuration so the settle reads faster.",
+  "access": "public",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "image-generation-2"
+  ],
+  "files": [
+    {
+      "path": "components/ai/image-generation-2/image-generation-2-02/image-generation-2-02.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport {\n  GridReveal,\n  imageGeneration2DemoSrc,\n} from \"@/components/ai/image-generation-2\"\n\nexport function ImageGeneration2Revealed() {\n  return (\n    <div className=\"flex w-full justify-center py-6\">\n      <div className=\"w-full max-w-[280px]\">\n        <GridReveal\n          src={imageGeneration2DemoSrc}\n          alt=\"Generated portrait\"\n          estimatedDuration={1200}\n          aspect={1}\n        />\n      </div>\n    </div>\n  )\n}\n",
+      "target": "components/ai/image-generation-2/image-generation-2-02/image-generation-2-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

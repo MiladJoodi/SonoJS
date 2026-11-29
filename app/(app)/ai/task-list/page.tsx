@@ -1,26 +1,38 @@
+import * as React from "react"
+
+import { TaskListDefault } from "@/registry/ai/task-list/task-list-01/task-list-01"
+import { TaskListInChat } from "@/registry/ai/task-list/task-list-02/task-list-02"
+import { TaskListChips } from "@/registry/ai/task-list/task-list-03/task-list-03"
+import { TaskListTiming } from "@/registry/ai/task-list/task-list-04/task-list-04"
+import { TaskListControlled } from "@/registry/ai/task-list/task-list-05/task-list-05"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata("task-list", "Task List")
 
 const exampleDefs = [
   {
-    name: "task-list-default",
+    name: "task-list-01",
     title: "Task List",
     description:
       "Tasks reveal one unit at a time with soft height, blur, and a shimmering running title. File chips sit inline after the step label.",
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "task-list-in-chat",
+    name: "task-list-02",
     title: "In a chat",
     description:
       "Sending the message starts the run. The log streams under the user turn, and the answer only arrives once `onComplete` fires. Key the list on the turn id for a fresh run each send.",
@@ -28,21 +40,21 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "task-list-chips",
+    name: "task-list-03",
     title: "Resource chips",
     description:
       "A step can name the files it touched. Pass `chips` and each renders inline after the label, with an optional glyph. Long names truncate rather than wrapping the row.",
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "task-list-timing",
+    name: "task-list-04",
     title: "Timing and collapse",
     description:
       "`startDelay` holds the first reveal, `stepInterval` paces the rest. Set `collapseOnComplete` so each task folds when its own steps land (or `\"all\"` to close together).",
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "task-list-controlled",
+    name: "task-list-05",
     title: "Driving it from real events",
     description:
       "Pass `revealed` to advance units from real tool events. The internal timer stays off and every animation still plays as each unit lands.",
@@ -51,30 +63,15 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import { SearchIcon } from "lucide-react"
-import { TaskList } from "@/components/sonojs/task-list"
+const previews = {
+  "task-list-01": TaskListDefault,
+  "task-list-02": TaskListInChat,
+  "task-list-03": TaskListChips,
+  "task-list-04": TaskListTiming,
+  "task-list-05": TaskListControlled,
+} as const
 
-const tasks = [
-  {
-    title: "Found project files",
-    runningTitle: "Searching project files",
-    icon: SearchIcon,
-    steps: [
-      { label: 'Searching "app/page.tsx, components structure"' },
-      { label: "Read", chips: [{ label: "page.tsx" }] },
-      { label: "Scanning 52 files" },
-      { label: "Reading files", chips: [{ label: "layout.tsx" }] },
-    ],
-  },
-]
-
-export function Example() {
-  return <TaskList tasks={tasks} />
-}`
-
-export default async function TaskListDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function TaskListDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -88,16 +85,33 @@ export default async function TaskListDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="task-list" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource title="task-list.tsx" lang="tsx" code={usageSource} />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

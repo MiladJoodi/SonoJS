@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-input-01",
+  "type": "registry:component",
+  "title": "Default",
+  "description": "Collapsed prompt that expands on focus - model select, effort cycle, image attachments, and mic / send.",
+  "access": "public",
+  "dependencies": [],
+  "registryDependencies": [
+    "prompt-input"
+  ],
+  "files": [
+    {
+      "path": "components/ai/prompt-input/prompt-input-01/prompt-input-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport { PromptInput } from \"@/components/ai/prompt-input\"\n\nexport function PromptInputDefault() {\n  return (\n    <div className=\"mx-auto flex w-full max-w-lg items-end justify-center py-6\">\n      <PromptInput\n        onSubmit={(value, meta) => {\n          console.log(value, meta)\n        }}\n      />\n    </div>\n  )\n}\n",
+      "target": "components/ai/prompt-input/prompt-input-01/prompt-input-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

@@ -1,33 +1,43 @@
+import * as React from "react"
+
+import { VoiceAiOrbListening } from "@/registry/ai/voice-ai-orb/voice-ai-orb-01/voice-ai-orb-01"
+import { VoiceAiOrbReasoning } from "@/registry/ai/voice-ai-orb/voice-ai-orb-02/voice-ai-orb-02"
+import { VoiceAiOrbSpeaking } from "@/registry/ai/voice-ai-orb/voice-ai-orb-03/voice-ai-orb-03"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata("voice-ai-orb", "Voice AI Orb")
 
 const exampleDefs = [
   {
-    name: "voice-ai-orb-listening",
+    name: "voice-ai-orb-01",
     title: "Listening",
     description:
       "Mic-active idle. Use the control bar or pass `defaultState`.",
     npmRequires: ["lucide-react"],
   },
   {
-    name: "voice-ai-orb-reasoning",
+    name: "voice-ai-orb-02",
     title: "Reasoning",
     description:
       'Thinking state with a spin ring - `defaultState="reasoning"`.',
     npmRequires: ["lucide-react"],
   },
   {
-    name: "voice-ai-orb-speaking",
+    name: "voice-ai-orb-03",
     title: "Speaking",
     description:
       'TTS playback - larger core + taller EQ bars via `defaultState="speaking"`.',
@@ -35,20 +45,13 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import { VoiceAiOrb } from "@/components/ui/voice-ai-orb"
+const previews = {
+  "voice-ai-orb-01": VoiceAiOrbListening,
+  "voice-ai-orb-02": VoiceAiOrbReasoning,
+  "voice-ai-orb-03": VoiceAiOrbSpeaking,
+} as const
 
-export function Example() {
-  return (
-    <VoiceAiOrb
-      state="listening"
-      transcript="Can you audit our PostgreSQL query latency?"
-    />
-  )
-}`
-
-export default async function VoiceAiOrbDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function VoiceAiOrbDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -62,20 +65,33 @@ export default async function VoiceAiOrbDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="voice-ai-orb" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="voice-ai-orb.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

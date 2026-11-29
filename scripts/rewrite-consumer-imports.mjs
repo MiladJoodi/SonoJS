@@ -1,6 +1,6 @@
 /**
  * packages/ui uses @sonojs/ui/*; consumers get @/* after install.
- * AI docs items (and their AI-only helpers) install under components/sonojs/.
+ * AI docs items (and their AI-only helpers) install under components/ai/.
  * A few social / standalone cards install at components/<name> (not under ui/).
  */
 
@@ -83,12 +83,12 @@ export const TOP_LEVEL_COMPONENT_ROOTS = new Set([
 
 /**
  * @param {string} spec - Path after `@sonojs/ui/components/`
- * @returns {"sonojs" | "ui" | null} null = top-level under `components/`
+ * @returns {"ai" | "ui" | null} null = top-level under `components/`
  */
 export function consumerComponentsFolder(spec) {
   const root = spec.split("/")[0] ?? ""
   if (TOP_LEVEL_COMPONENT_ROOTS.has(root)) return null
-  return SONOJS_COMPONENT_ROOTS.has(root) ? "sonojs" : "ui"
+  return SONOJS_COMPONENT_ROOTS.has(root) ? "ai" : "ui"
 }
 
 /**

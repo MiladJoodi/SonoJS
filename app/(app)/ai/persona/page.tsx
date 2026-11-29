@@ -1,19 +1,28 @@
+import * as React from "react"
+
+import { PersonaDefault } from "@/registry/ai/persona/persona-01/persona-01"
+import { PersonaVariants } from "@/registry/ai/persona/persona-02/persona-02"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata("persona", "Persona")
 
 const exampleDefs = [
   {
-    name: "persona-default",
+    name: "persona-01",
     title: "States",
     description:
       "Drive `state` between idle, listening, thinking, speaking, and asleep.",
@@ -21,7 +30,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "@rive-app/react-webgl2"],
   },
   {
-    name: "persona-variants",
+    name: "persona-02",
     title: "Variants",
     description:
       "`variant` picks the Rive visual: obsidian, command, glint, halo, mana, or opal.",
@@ -29,15 +38,12 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import { Persona } from "@/components/sonojs/persona"
+const previews = {
+  "persona-01": PersonaDefault,
+  "persona-02": PersonaVariants,
+} as const
 
-export function Example() {
-  return <Persona className="size-32" state="listening" variant="obsidian" />
-}`
-
-export default async function PersonaDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function PersonaDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -51,16 +57,33 @@ export default async function PersonaDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="persona" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource title="persona.tsx" lang="tsx" code={usageSource} />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

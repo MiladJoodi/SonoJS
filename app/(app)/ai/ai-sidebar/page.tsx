@@ -1,19 +1,28 @@
+import * as React from "react"
+
+import { AiSidebarDefault } from "@/registry/ai/ai-sidebar/ai-sidebar-01/ai-sidebar-01"
+import { AiSidebarCollapsed } from "@/registry/ai/ai-sidebar/ai-sidebar-02/ai-sidebar-02"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata("ai-sidebar", "AI Sidebar")
 
 const exampleDefs = [
   {
-    name: "ai-sidebar-default",
+    name: "ai-sidebar-01",
     title: "Expanded",
     description:
       "Brand header, new chat, quick nav, searchable history with pin/rename/delete, and a profile footer.",
@@ -21,7 +30,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "ai-sidebar-collapsed",
+    name: "ai-sidebar-02",
     title: "Collapsed",
     description:
       "`collapsed` shows a compact icon rail. Toggle with `onToggleCollapse`.",
@@ -30,22 +39,12 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import { AiSidebar } from "@/components/sonojs/ai-sidebar"
+const previews = {
+  "ai-sidebar-01": AiSidebarDefault,
+  "ai-sidebar-02": AiSidebarCollapsed,
+} as const
 
-export function Example() {
-  return (
-    <AiSidebar
-      brandName="Sono"
-      user={{ name: "Alex Rivera", plan: "Free" }}
-      onNewChat={() => {}}
-      onSelectChat={(id) => console.log(id)}
-    />
-  )
-}`
-
-export default async function AiSidebarDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function AiSidebarDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -60,20 +59,33 @@ export default async function AiSidebarDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="ai-sidebar" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="ai-sidebar.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

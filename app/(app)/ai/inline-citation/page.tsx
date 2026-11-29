@@ -1,12 +1,20 @@
+import * as React from "react"
+
+import { InlineCitationDefault } from "@/registry/ai/inline-citation/inline-citation-01/inline-citation-01"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata(
@@ -16,51 +24,18 @@ export const metadata = aiDocsMetadata(
 
 const exampleDefs = [
   {
-    name: "inline-citation-default",
+    name: "inline-citation-01",
     title: "Default",
     description:
       "Hover the citation pill to browse sources in a carousel with title, URL, and description.",
   },
 ]
 
-const usageSource = `import {
-  InlineCitation,
-  InlineCitationCard,
-  InlineCitationCardBody,
-  InlineCitationCardTrigger,
-  InlineCitationSource,
-  InlineCitationText,
-} from "@/components/sonojs/inline-citation"
+const previews = {
+  "inline-citation-01": InlineCitationDefault,
+} as const
 
-export function Example() {
-  return (
-    <p>
-      AI keeps improving.{" "}
-      <InlineCitation>
-        <InlineCitationText>
-          New breakthroughs are announced regularly
-        </InlineCitationText>
-        <InlineCitationCard>
-          <InlineCitationCardTrigger
-            sources={["https://example.com/nlp-advances"]}
-          />
-          <InlineCitationCardBody className="p-4">
-            <InlineCitationSource
-              title="Advances in NLP"
-              url="https://example.com/nlp-advances"
-              description="A short summary of the source."
-            />
-          </InlineCitationCardBody>
-        </InlineCitationCard>
-      </InlineCitation>
-      .
-    </p>
-  )
-}`
-
-export default async function InlineCitationDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function InlineCitationDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -74,20 +49,33 @@ export default async function InlineCitationDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="inline-citation" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="inline-citation.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

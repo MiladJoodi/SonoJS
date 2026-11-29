@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-sidebar-02",
+  "type": "registry:component",
+  "title": "Collapsed",
+  "description": "collapsed shows a compact icon rail. Toggle with onToggleCollapse.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "ai-sidebar",
+    "avatar",
+    "button",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "components/ai/ai-sidebar/ai-sidebar-02/ai-sidebar-02.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { AiSidebar } from \"@/components/ai/ai-sidebar\"\n\nexport function AiSidebarCollapsed() {\n  const [collapsed, setCollapsed] = React.useState(true)\n\n  return (\n    <div className=\"mx-auto flex h-[36rem] w-full max-w-3xl overflow-hidden rounded-[12px] border border-border/70 bg-canvas\">\n      <AiSidebar\n        brandName=\"Sono\"\n        collapsed={collapsed}\n        onToggleCollapse={() => setCollapsed((v) => !v)}\n        onNewChat={() => {}}\n        user={{ name: \"Alex Rivera\", plan: \"Pro\" }}\n      />\n      <div className=\"hidden flex-1 items-center justify-center p-8 text-sm text-muted-foreground sm:flex\">\n        Collapsed rail - click the panel icon to expand\n      </div>\n    </div>\n  )\n}\n",
+      "target": "components/ai/ai-sidebar/ai-sidebar-02/ai-sidebar-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

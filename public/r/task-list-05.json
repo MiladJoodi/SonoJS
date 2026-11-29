@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-list-05",
+  "type": "registry:component",
+  "title": "Driving it from real events",
+  "description": "Pass revealed to advance units from real tool events. The internal timer stays off and every animation still plays as each unit lands.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "button",
+    "task-list"
+  ],
+  "files": [
+    {
+      "path": "components/ai/task-list/task-list-05/task-list-05.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcwIcon, SearchIcon } from \"lucide-react\"\n\nimport { ReactIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { TaskList, type TaskListTask } from \"@/components/ui/task-list\"\n\nconst tasks: TaskListTask[] = [\n  {\n    title: \"Found project files\",\n    runningTitle: \"Searching project files\",\n    icon: SearchIcon,\n    steps: [\n      { label: 'Searching \"app/page.tsx, components structure\"' },\n      {\n        label: \"Read\",\n        chips: [\n          {\n            label: \"page.tsx\",\n            icon: <ReactIcon className=\"size-3.5 text-[#61dafb]\" />,\n          },\n        ],\n      },\n      { label: \"Scanning 52 files\" },\n      {\n        label: \"Reading files\",\n        chips: [\n          {\n            label: \"layout.tsx\",\n            icon: <ReactIcon className=\"size-3.5 text-[#61dafb]\" />,\n          },\n        ],\n      },\n    ],\n  },\n]\n\nconst TOTAL_UNITS = 1 + tasks[0].steps.length\n\nexport function TaskListControlled() {\n  const [revealed, setRevealed] = React.useState(0)\n\n  return (\n    <div className=\"mx-auto flex w-full max-w-md flex-col items-start gap-4\">\n      <TaskList tasks={tasks} revealed={revealed} />\n      <div className=\"flex flex-wrap items-center gap-2\">\n        <Button\n          type=\"button\"\n          size=\"sm\"\n          variant=\"outline\"\n          disabled={revealed >= TOTAL_UNITS}\n          onClick={() => setRevealed((n) => Math.min(TOTAL_UNITS, n + 1))}\n        >\n          Reveal next\n        </Button>\n        <Button\n          type=\"button\"\n          size=\"sm\"\n          variant=\"ghost\"\n          disabled={revealed === 0}\n          onClick={() => setRevealed(0)}\n        >\n          <RotateCcwIcon className=\"size-3.5\" />\n          Reset\n        </Button>\n        <span className=\"text-xs text-muted-foreground\">\n          {revealed}/{TOTAL_UNITS} units\n        </span>\n      </div>\n    </div>\n  )\n}\n",
+      "target": "components/ai/task-list/task-list-05/task-list-05.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

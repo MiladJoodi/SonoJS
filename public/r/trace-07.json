@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-07",
+  "type": "registry:component",
+  "title": "Group",
+  "description": "Stack related steps in one Trace list.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "components/ai/trace/trace-07/trace-07.tsx",
+      "type": "registry:component",
+      "content": "import { FileTextIcon, SearchIcon, TerminalIcon } from \"lucide-react\"\n\nimport {\n  Trace,\n  TraceIcon,\n  TraceLine,\n  TraceTitle,\n} from \"@/components/ui/trace\"\n\nexport function TraceGroup() {\n  return (\n    <Trace className=\"w-full max-w-md\">\n      <TraceLine>\n        <TraceIcon>\n          <SearchIcon />\n        </TraceIcon>\n        <TraceTitle>Searched for minimumReleaseAge</TraceTitle>\n      </TraceLine>\n      <TraceLine>\n        <TraceIcon>\n          <FileTextIcon />\n        </TraceIcon>\n        <TraceTitle>Read pnpm-workspace.yaml</TraceTitle>\n      </TraceLine>\n      <TraceLine>\n        <TraceIcon>\n          <TerminalIcon />\n        </TraceIcon>\n        <TraceTitle>Ran pnpm install</TraceTitle>\n      </TraceLine>\n    </Trace>\n  )\n}\n",
+      "target": "components/ai/trace/trace-07/trace-07.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

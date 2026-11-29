@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-01",
+  "type": "registry:component",
+  "title": "Default",
+  "description": "File card with media, title, description, and actions.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "attachment"
+  ],
+  "files": [
+    {
+      "path": "components/ai/attachment/attachment-01/attachment-01.tsx",
+      "type": "registry:component",
+      "content": "import { FileCodeIcon, XIcon } from \"lucide-react\"\n\nimport {\n  Attachment,\n  AttachmentAction,\n  AttachmentActions,\n  AttachmentContent,\n  AttachmentDescription,\n  AttachmentMedia,\n  AttachmentTitle,\n} from \"@/components/ui/attachment\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nexport function AttachmentDefault() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-2\">\n      <Attachment state=\"uploading\" className=\"w-full\">\n        <AttachmentMedia>\n          <Spinner />\n        </AttachmentMedia>\n        <AttachmentContent>\n          <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>\n          <AttachmentDescription>Uploading · 64%</AttachmentDescription>\n        </AttachmentContent>\n        <AttachmentActions>\n          <AttachmentAction aria-label=\"Cancel upload\">\n            <XIcon />\n          </AttachmentAction>\n        </AttachmentActions>\n      </Attachment>\n      <Attachment className=\"w-full\">\n        <AttachmentMedia>\n          <FileCodeIcon />\n        </AttachmentMedia>\n        <AttachmentContent>\n          <AttachmentTitle>message-renderer.tsx</AttachmentTitle>\n          <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>\n        </AttachmentContent>\n        <AttachmentActions>\n          <AttachmentAction aria-label=\"Remove message-renderer.tsx\">\n            <XIcon />\n          </AttachmentAction>\n        </AttachmentActions>\n      </Attachment>\n    </div>\n  )\n}\n",
+      "target": "components/ai/attachment/attachment-01/attachment-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

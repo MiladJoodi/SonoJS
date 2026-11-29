@@ -162,9 +162,14 @@ const drawerSizeStyle = {
 export function BlockInstallBody({
   name,
   usage,
+  extraRegistryDependencies = [],
+  extraNpmDependencies = [],
 }: {
   name: string
   usage: BlockInstallUsage[]
+  /** Example-only registry items (variant extras beyond the main item). */
+  extraRegistryDependencies?: string[]
+  extraNpmDependencies?: string[]
 }) {
   const key = highlightKey(name, usage)
   const [meta, setMeta] = React.useState<InstallMeta | null>(
@@ -257,10 +262,18 @@ export function BlockInstallBody({
   }
 
   const cli = `npx @sonojs/ui@latest add ${name}`
-  const registry = meta.registryDependencies
-    .filter((dep) => dep !== name)
-    .sort()
-  const npm = notableNpm(meta.dependencies)
+  const registry = [
+    ...new Set([
+      ...meta.registryDependencies.filter((dep) => dep !== name),
+      ...extraRegistryDependencies.filter(Boolean),
+    ]),
+  ].sort()
+  const npm = [
+    ...new Set([
+      ...notableNpm(meta.dependencies),
+      ...extraNpmDependencies.map((dep) => npmPackageName(dep)),
+    ]),
+  ].sort()
   const manualNpm = npm.length > 0 ? `npm i ${npm.join(" ")}` : null
   const showAliasNote = meta.files.some((file) => file.content.includes("@/"))
 

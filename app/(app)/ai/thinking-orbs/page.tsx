@@ -1,49 +1,59 @@
+import * as React from "react"
+
+import { ThinkingOrbsWorking } from "@/registry/ai/thinking-orbs/thinking-orbs-01/thinking-orbs-01"
+import { ThinkingOrbsWeaving } from "@/registry/ai/thinking-orbs/thinking-orbs-02/thinking-orbs-02"
+import { ThinkingOrbsSearching } from "@/registry/ai/thinking-orbs/thinking-orbs-03/thinking-orbs-03"
+import { ThinkingOrbsConnecting } from "@/registry/ai/thinking-orbs/thinking-orbs-04/thinking-orbs-04"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata("thinking-orbs", "Thinking Orbs")
 
 const exampleDefs = [
   {
-    name: "thinking-orbs-working",
+    name: "thinking-orbs-01",
     title: "Working",
     description: 'Particles on tilted orbits - `state="working"`.',
   },
   {
-    name: "thinking-orbs-weaving",
+    name: "thinking-orbs-02",
     title: "Weaving",
     description: 'Three strands plait around the sphere - `state="weaving"`.',
   },
   {
-    name: "thinking-orbs-searching",
+    name: "thinking-orbs-03",
     title: "Searching",
     description: 'Scan meridian over a dotted globe - `state="searching"`.',
   },
   {
-    name: "thinking-orbs-connecting",
+    name: "thinking-orbs-04",
     title: "Connecting",
     description:
       'Constellation wires itself with packets on the edges - `state="connecting"`.',
   },
 ]
 
-const usageSource = `import { ThinkingOrb } from "@/components/sonojs/thinking-orbs"
+const previews = {
+  "thinking-orbs-01": ThinkingOrbsWorking,
+  "thinking-orbs-02": ThinkingOrbsWeaving,
+  "thinking-orbs-03": ThinkingOrbsSearching,
+  "thinking-orbs-04": ThinkingOrbsConnecting,
+} as const
 
-export function Example() {
-  return <ThinkingOrb state="working" size={64} />
-}`
-
-export default async function ThinkingOrbsDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function ThinkingOrbsDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -57,20 +67,38 @@ export default async function ThinkingOrbsDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="thinking-orbs" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="thinking-orbs.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample
+                  name={item.name}
+                  title={item.name}
+                  usage={usage}
+                  previewSize="compact"
+                >
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

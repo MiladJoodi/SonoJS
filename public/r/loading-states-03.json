@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading-states-03",
+  "type": "registry:component",
+  "title": "Orbit",
+  "description": "Perimeter chase around the center cell - variant=\"orbit\".",
+  "access": "public",
+  "dependencies": [],
+  "registryDependencies": [
+    "loading-states"
+  ],
+  "files": [
+    {
+      "path": "components/ai/loading-states/loading-states-03/loading-states-03.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport { LoadingState } from \"@/components/ai/loading-states\"\n\nexport function LoadingStatesOrbit() {\n  return (\n    <div className=\"flex justify-center py-8\">\n      <LoadingState variant=\"orbit\" label=\"Working\" />\n    </div>\n  )\n}\n",
+      "target": "components/ai/loading-states/loading-states-03/loading-states-03.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

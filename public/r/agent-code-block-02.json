@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-code-block-02",
+  "type": "registry:component",
+  "title": "Ready",
+  "description": "Complete AI code surface with filename, language, line numbers, and copy.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "shiki"
+  ],
+  "registryDependencies": [
+    "agent-code",
+    "agent-code-block"
+  ],
+  "files": [
+    {
+      "path": "components/ai/agent-code-block/agent-code-block-02/agent-code-block-02.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport { AgentCodeBlock } from \"@/components/ai/agent-code-block\"\n\nconst SAMPLE = `export function greet(name: string) {\n  return \\`Hello, \\${name}!\\`\n}\n\ngreet(\"Sono\")\n`\n\nexport function AgentCodeBlockDefault() {\n  return (\n    <div className=\"mx-auto w-full max-w-lg\">\n      <AgentCodeBlock\n        filename=\"greet.ts\"\n        language=\"typescript\"\n        code={SAMPLE}\n        highlightLines={[1, 2]}\n      />\n    </div>\n  )\n}\n",
+      "target": "components/ai/agent-code-block/agent-code-block-02/agent-code-block-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

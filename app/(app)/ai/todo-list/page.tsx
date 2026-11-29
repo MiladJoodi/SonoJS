@@ -1,19 +1,28 @@
+import * as React from "react"
+
+import { TodoListDefault } from "@/registry/ai/todo-list/todo-list-01/todo-list-01"
+import { TodoListComplete } from "@/registry/ai/todo-list/todo-list-02/todo-list-02"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata("todo-list", "Todo List")
 
 const exampleDefs = [
   {
-    name: "todo-list-default",
+    name: "todo-list-01",
     title: "Live progress",
     description:
       "Items advance from pending through in-progress to completed. The header count rolls, and Replay remounts the cycle.",
@@ -21,7 +30,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "todo-list-complete",
+    name: "todo-list-02",
     title: "Settled",
     description:
       "A finished list with completed and cancelled rows. `collapseOnComplete={false}` keeps it open.",
@@ -30,23 +39,12 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import { TodoList } from "@/components/sonojs/todo-list"
+const previews = {
+  "todo-list-01": TodoListDefault,
+  "todo-list-02": TodoListComplete,
+} as const
 
-export function Example() {
-  return (
-    <TodoList
-      items={[
-        { id: "1", title: "Read the brief", status: "completed" },
-        { id: "2", title: "Draft the plan", status: "in-progress" },
-        { id: "3", title: "Ship the update", status: "pending" },
-      ]}
-    />
-  )
-}`
-
-export default async function TodoListDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function TodoListDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -60,16 +58,33 @@ export default async function TodoListDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="todo-list" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource title="todo-list.tsx" lang="tsx" code={usageSource} />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

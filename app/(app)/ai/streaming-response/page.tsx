@@ -1,12 +1,21 @@
+import * as React from "react"
+
+import { StreamingResponseDefault } from "@/registry/ai/streaming-response/streaming-response-01/streaming-response-01"
+import { StreamingResponseComplete } from "@/registry/ai/streaming-response/streaming-response-02/streaming-response-02"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata(
@@ -16,7 +25,7 @@ export const metadata = aiDocsMetadata(
 
 const exampleDefs = [
   {
-    name: "streaming-response-default",
+    name: "streaming-response-01",
     title: "Streaming",
     description:
       "Tokens stream in while `status=\"streaming\"`, then actions and sources appear. Replay remounts.",
@@ -24,7 +33,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "streaming-response-complete",
+    name: "streaming-response-02",
     title: "Complete",
     description:
       "Copy, feedback, and a sources disclosure with `CitationStack` / `CitationList`.",
@@ -33,30 +42,12 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import { StreamingResponse } from "@/components/sonojs/streaming-response"
+const previews = {
+  "streaming-response-01": StreamingResponseDefault,
+  "streaming-response-02": StreamingResponseComplete,
+} as const
 
-export function Example() {
-  return (
-    <StreamingResponse
-      status="complete"
-      copyText="Hello from Sono"
-      sources={[
-        {
-          id: "docs",
-          title: "SonoJS Docs",
-          domain: "sonojs.com",
-          url: "https://sonojs.com",
-        },
-      ]}
-    >
-      <p>Hello from Sono</p>
-    </StreamingResponse>
-  )
-}`
-
-export default async function StreamingResponseDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function StreamingResponseDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -74,20 +65,33 @@ export default async function StreamingResponseDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="streaming-response" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="streaming-response.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

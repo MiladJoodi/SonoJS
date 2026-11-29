@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-generation-01",
+  "type": "registry:component",
+  "title": "Generating",
+  "description": "Demo runs generating → refining → complete once. Pass media as children; it reveals when status reaches complete.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "image-generation"
+  ],
+  "files": [
+    {
+      "path": "components/ai/image-generation/image-generation-01/image-generation-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport {\n  ImageGeneration,\n  imageGenerationDemoSrc,\n  type ImageGenerationStatus,\n} from \"@/components/ai/image-generation\"\n\nconst SEQUENCE: ImageGenerationStatus[] = [\n  \"generating\",\n  \"refining\",\n  \"complete\",\n]\n\nexport function ImageGenerationGenerating() {\n  const [status, setStatus] =\n    React.useState<ImageGenerationStatus>(\"generating\")\n\n  React.useEffect(() => {\n    let index = 0\n    let timeout = 0\n\n    const advance = () => {\n      index += 1\n      if (index >= SEQUENCE.length) return\n      setStatus(SEQUENCE[index]!)\n      if (SEQUENCE[index] === \"complete\") return\n      timeout = window.setTimeout(advance, 1600)\n    }\n\n    timeout = window.setTimeout(advance, 1800)\n    return () => window.clearTimeout(timeout)\n  }, [])\n\n  return (\n    <div className=\"flex justify-center py-6\">\n      <ImageGeneration\n        status={status}\n        size=\"compact\"\n        prompt=\"Portrait study, ink stipple\"\n        resolution=\"1024 × 1024\"\n      >\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img\n          src={imageGenerationDemoSrc}\n          alt=\"Generated portrait\"\n          width={208}\n          height={208}\n        />\n      </ImageGeneration>\n    </div>\n  )\n}\n",
+      "target": "components/ai/image-generation/image-generation-01/image-generation-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

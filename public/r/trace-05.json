@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-05",
+  "type": "registry:component",
+  "title": "Open State",
+  "description": "Control expansion with open / onOpenChange, or start open with defaultOpen.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "agent-code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "components/ai/trace/trace-05/trace-05.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { TerminalIcon } from \"lucide-react\"\n\nimport {\n  CodeBlock,\n  CodeBlockContent,\n} from \"@/components/ui/code-block\"\nimport {\n  Trace,\n  TraceCollapsible,\n  TraceCollapsibleContent,\n  TraceCollapsibleTrigger,\n  TraceIcon,\n  TraceLine,\n  TraceTitle,\n} from \"@/components/ui/trace\"\n\nexport function TraceOpen() {\n  const running = false\n  const [open, setOpen] = React.useState<boolean>()\n\n  return (\n    <Trace className=\"w-full max-w-md\">\n      <TraceCollapsible\n        open={open ?? true}\n        onOpenChange={setOpen}\n      >\n        <TraceCollapsibleTrigger>\n          <TraceLine status={running ? \"running\" : undefined}>\n            <TraceIcon>\n              <TerminalIcon />\n            </TraceIcon>\n            <TraceTitle>Ran pnpm --version</TraceTitle>\n          </TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock>\n            <CodeBlockContent wrap>{`$ pnpm --version\n10.18.0`}</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "target": "components/ai/trace/trace-05/trace-05.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

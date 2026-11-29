@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-response-02",
+  "type": "registry:component",
+  "title": "Complete",
+  "description": "Copy, feedback, and a sources disclosure with CitationStack / CitationList.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "agent-disclosure",
+    "citations",
+    "streaming-response"
+  ],
+  "files": [
+    {
+      "path": "components/ai/streaming-response/streaming-response-02/streaming-response-02.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport { citationIcons } from \"@/components/ai/citations\"\nimport { StreamingResponse } from \"@/components/ai/streaming-response\"\n\nconst COPY =\n  \"Stable sorts keep equal elements in order when the comparator returns zero. Prefer a stable algorithm for multi-key ranking.\"\n\nexport function StreamingResponseComplete() {\n  return (\n    <div className=\"mx-auto w-full max-w-lg\">\n      <StreamingResponse\n        status=\"complete\"\n        copyText={COPY}\n        defaultSourcesOpen\n        sources={[\n          {\n            id: \"mdn\",\n            title: \"Array.prototype.sort()\",\n            domain: \"developer.mozilla.org\",\n            url: \"#response-source-mdn\",\n            icon: citationIcons.mdn,\n          },\n          {\n            id: \"tc39\",\n            title: \"ECMAScript Language Specification\",\n            domain: \"tc39.es\",\n            url: \"#response-source-tc39\",\n            icon: citationIcons.tc39,\n          },\n        ]}\n      >\n        <p>{COPY}</p>\n      </StreamingResponse>\n    </div>\n  )\n}\n",
+      "target": "components/ai/streaming-response/streaming-response-02/streaming-response-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

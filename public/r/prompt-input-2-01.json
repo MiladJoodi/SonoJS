@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-input-2-01",
+  "type": "registry:component",
+  "title": "Default",
+  "description": "Compose a prompt with quick actions, model select, and send / stop. Submitting briefly enters the loading state.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "button",
+    "popover",
+    "prompt-input-2",
+    "select"
+  ],
+  "files": [
+    {
+      "path": "components/ai/prompt-input-2/prompt-input-2-01/prompt-input-2-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  FileTextIcon,\n  ImageIcon,\n  PaperclipIcon,\n  SparklesIcon,\n} from \"lucide-react\"\n\nimport {\n  PromptInput2,\n  type PromptAction,\n  type PromptModel,\n} from \"@/components/ai/prompt-input-2\"\n\nconst models: PromptModel[] = [\n  {\n    value: \"sono-fast\",\n    label: \"Sono Fast\",\n    icon: <SparklesIcon />,\n  },\n  {\n    value: \"sono-pro\",\n    label: \"Sono Pro\",\n    icon: <SparklesIcon />,\n  },\n]\n\nconst actions: PromptAction[] = [\n  {\n    value: \"attach\",\n    label: \"Attach file\",\n    description: \"Add a document to the prompt\",\n    icon: <PaperclipIcon />,\n  },\n  {\n    value: \"image\",\n    label: \"Add image\",\n    description: \"Include a reference image\",\n    icon: <ImageIcon />,\n  },\n  {\n    value: \"template\",\n    label: \"Use template\",\n    description: \"Start from a saved prompt\",\n    icon: <FileTextIcon />,\n  },\n]\n\nexport function PromptInput2Default() {\n  const [loading, setLoading] = React.useState(false)\n  const [last, setLast] = React.useState<string | null>(null)\n  const timerRef = React.useRef<number | null>(null)\n\n  React.useEffect(() => {\n    return () => {\n      if (timerRef.current) window.clearTimeout(timerRef.current)\n    }\n  }, [])\n\n  return (\n    <div className=\"mx-auto flex w-full max-w-lg flex-col gap-3\">\n      <PromptInput2\n        models={models}\n        defaultModel=\"sono-fast\"\n        actions={actions}\n        loading={loading}\n        onAction={(action) => setLast(`action:${action}`)}\n        onSubmit={(value, model) => {\n          setLast(`submit:${model}:${value}`)\n          setLoading(true)\n          if (timerRef.current) window.clearTimeout(timerRef.current)\n          timerRef.current = window.setTimeout(() => setLoading(false), 1800)\n        }}\n        onStop={() => {\n          if (timerRef.current) window.clearTimeout(timerRef.current)\n          setLoading(false)\n          setLast(\"stopped\")\n        }}\n      />\n      {last ? (\n        <p className=\"text-xs text-muted-foreground\">{last}</p>\n      ) : null}\n    </div>\n  )\n}\n",
+      "target": "components/ai/prompt-input-2/prompt-input-2-01/prompt-input-2-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

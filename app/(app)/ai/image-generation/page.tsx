@@ -1,12 +1,22 @@
+import * as React from "react"
+
+import { ImageGenerationGenerating } from "@/registry/ai/image-generation/image-generation-01/image-generation-01"
+import { ImageGenerationComplete } from "@/registry/ai/image-generation/image-generation-02/image-generation-02"
+import { ImageGenerationError } from "@/registry/ai/image-generation/image-generation-03/image-generation-03"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata(
@@ -16,51 +26,34 @@ export const metadata = aiDocsMetadata(
 
 const exampleDefs = [
   {
-    name: "image-generation-generating",
+    name: "image-generation-01",
     title: "Generating",
     description:
       "Demo runs `generating` → `refining` → `complete` once. Pass media as `children`; it reveals when status reaches `complete`.",
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "image-generation-complete",
+    name: "image-generation-02",
     title: "Complete",
     description:
       'Set `status="complete"` to reveal the image and clear the dither field.',
     npmRequires: ["lucide-react", "motion"],
   },
   {
-    name: "image-generation-error",
+    name: "image-generation-03",
     title: "Error",
     description: "Failed state with optional `onRetry`.",
     npmRequires: ["lucide-react", "motion"],
   },
 ]
 
-const usageSource = `import {
-  ImageGeneration,
-  imageGenerationDemoSrc,
-} from "@/components/ui/image-generation"
+const previews = {
+  "image-generation-01": ImageGenerationGenerating,
+  "image-generation-02": ImageGenerationComplete,
+  "image-generation-03": ImageGenerationError,
+} as const
 
-export function Example() {
-  return (
-    <ImageGeneration
-      status="complete"
-      prompt="Portrait study, ink stipple"
-      resolution="1024 × 1024"
-      aspectRatio="1 / 1"
-    >
-      <img
-        src={imageGenerationDemoSrc}
-        alt="Generated portrait"
-      />
-    </ImageGeneration>
-  )
-}`
-
-export default async function ImageGenerationDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function ImageGenerationDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -78,20 +71,33 @@ export default async function ImageGenerationDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="image-generation" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="image-generation.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

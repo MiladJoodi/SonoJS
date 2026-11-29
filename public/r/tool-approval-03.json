@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-approval-03",
+  "type": "registry:component",
+  "title": "Denied & error",
+  "description": "Settled denied and error states after the agent is blocked.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "shiki"
+  ],
+  "registryDependencies": [
+    "agent-code",
+    "agent-disclosure",
+    "tool-approval"
+  ],
+  "files": [
+    {
+      "path": "components/ai/tool-approval/tool-approval-03/tool-approval-03.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport {\n  ToolApproval,\n  ToolApprovalCode,\n} from \"@/components/ai/tool-approval\"\n\nexport function ToolApprovalDenied() {\n  return (\n    <div className=\"mx-auto flex w-full max-w-md flex-col gap-4\">\n      <ToolApproval\n        tool=\"fs.write\"\n        title=\"Write to package.json?\"\n        description=\"Denied - the agent will ask for a safer approach.\"\n        status=\"denied\"\n        defaultOpen\n        parameters={[\n          {\n            id: \"path\",\n            label: \"Path\",\n            value: \"package.json\",\n          },\n          {\n            id: \"patch\",\n            label: \"Patch\",\n            value: (\n              <ToolApprovalCode\n                language=\"diff\"\n                code={`-  \"name\": \"app\"\\n+  \"name\": \"sonojs\"`}\n              />\n            ),\n          },\n        ]}\n      />\n      <ToolApproval\n        tool=\"shell\"\n        title=\"Run destructive cleanup?\"\n        description=\"The command exited with a permission error.\"\n        status=\"error\"\n        parameters={[\n          {\n            id: \"command\",\n            label: \"Command\",\n            value: (\n              <ToolApprovalCode language=\"bash\" code={`rm -rf ./dist`} />\n            ),\n          },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "target": "components/ai/tool-approval/tool-approval-03/tool-approval-03.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

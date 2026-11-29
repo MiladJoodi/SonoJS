@@ -138,6 +138,7 @@ function buildItemPayload(item, version, generatedAt) {
         file.path.startsWith("registry/popups/") ||
         file.path.startsWith("registry/cursors/") ||
         file.path.startsWith("registry/examples/") ||
+        file.path.startsWith("registry/ai/") ||
         file.path.startsWith("registry/hooks/"))
     ) {
       content = rewriteConsumerImports(content)

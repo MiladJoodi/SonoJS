@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "voice-ai-orb-02",
+  "type": "registry:component",
+  "title": "Reasoning",
+  "description": "Thinking state with a spin ring - defaultState=\"reasoning\".",
+  "access": "member",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "voice-ai-orb"
+  ],
+  "files": [
+    {
+      "path": "components/ai/voice-ai-orb/voice-ai-orb-02/voice-ai-orb-02.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport { VoiceAiOrb } from \"@/components/ai/voice-ai-orb\"\n\nexport function VoiceAiOrbReasoning() {\n  return (\n    <div className=\"flex w-full justify-center py-6\">\n      <VoiceAiOrb defaultState=\"reasoning\" />\n    </div>\n  )\n}\n",
+      "target": "components/ai/voice-ai-orb/voice-ai-orb-02/voice-ai-orb-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

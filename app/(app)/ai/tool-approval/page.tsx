@@ -1,19 +1,29 @@
+import * as React from "react"
+
+import { ToolApprovalRunning } from "@/registry/ai/tool-approval/tool-approval-01/tool-approval-01"
+import { ToolApprovalDefault } from "@/registry/ai/tool-approval/tool-approval-02/tool-approval-02"
+import { ToolApprovalDenied } from "@/registry/ai/tool-approval/tool-approval-03/tool-approval-03"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata("tool-approval", "Tool Approval")
 
 const exampleDefs = [
   {
-    name: "tool-approval-running",
+    name: "tool-approval-01",
     title: "Running",
     description:
       "Allow once to watch the live status roll - approving spinner, approved, running, then complete. Replay resets the demo.",
@@ -21,7 +31,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion", "shiki"],
   },
   {
-    name: "tool-approval-default",
+    name: "tool-approval-02",
     title: "Pending",
     description:
       "Terminal tool call with parameters open - same approve flow as Running.",
@@ -29,7 +39,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion", "shiki"],
   },
   {
-    name: "tool-approval-denied",
+    name: "tool-approval-03",
     title: "Denied & error",
     description: "Settled denied and error states after the agent is blocked.",
     requires: ["agent-code", "agent-disclosure"],
@@ -37,37 +47,13 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import {
-  ToolApproval,
-  ToolApprovalCode,
-} from "@/components/sonojs/tool-approval"
+const previews = {
+  "tool-approval-01": ToolApprovalRunning,
+  "tool-approval-02": ToolApprovalDefault,
+  "tool-approval-03": ToolApprovalDenied,
+} as const
 
-export function Example() {
-  return (
-    <ToolApproval
-      tool="bash"
-      title="Allow this tool to run?"
-      description="Inspect git status before proposing a commit."
-      defaultOpen
-      parameters={[
-        {
-          id: "command",
-          label: "Command",
-          value: (
-            <ToolApprovalCode language="bash" code="git status --short" />
-          ),
-        },
-      ]}
-      onApprove={() => {}}
-      onAlwaysAllow={() => {}}
-      onDeny={() => {}}
-    />
-  )
-}`
-
-export default async function ToolApprovalDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function ToolApprovalDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -81,20 +67,33 @@ export default async function ToolApprovalDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="tool-approval" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="tool-approval.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

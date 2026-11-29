@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "open-in-chat-01",
+  "type": "registry:component",
+  "title": "Default",
+  "description": "Pass a query to OpenIn, then compose provider items inside OpenInContent.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "open-in-chat"
+  ],
+  "files": [
+    {
+      "path": "components/ai/open-in-chat/open-in-chat-01/open-in-chat-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport {\n  OpenIn,\n  OpenInChatGPT,\n  OpenInClaude,\n  OpenInContent,\n  OpenInCursor,\n  OpenInScira,\n  OpenInT3,\n  OpenInTrigger,\n  OpenInv0,\n} from \"@/components/ai/open-in-chat\"\n\nconst sampleQuery = \"How can I implement authentication in Next.js?\"\n\nexport function OpenInChatDefault() {\n  return (\n    <div className=\"flex w-full justify-center py-6\">\n      <OpenIn query={sampleQuery}>\n        <OpenInTrigger />\n        <OpenInContent>\n          <OpenInChatGPT />\n          <OpenInClaude />\n          <OpenInCursor />\n          <OpenInT3 />\n          <OpenInScira />\n          <OpenInv0 />\n        </OpenInContent>\n      </OpenIn>\n    </div>\n  )\n}\n",
+      "target": "components/ai/open-in-chat/open-in-chat-01/open-in-chat-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

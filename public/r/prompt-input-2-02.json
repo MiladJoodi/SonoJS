@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-input-2-02",
+  "type": "registry:component",
+  "title": "Loading",
+  "description": "loading swaps the send control for stop. Call onStop to cancel.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "button",
+    "popover",
+    "prompt-input-2",
+    "select"
+  ],
+  "files": [
+    {
+      "path": "components/ai/prompt-input-2/prompt-input-2-02/prompt-input-2-02.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { SparklesIcon } from \"lucide-react\"\n\nimport {\n  PromptInput2,\n  type PromptModel,\n} from \"@/components/ai/prompt-input-2\"\n\nconst models: PromptModel[] = [\n  {\n    value: \"sono-fast\",\n    label: \"Sono Fast\",\n    icon: <SparklesIcon />,\n  },\n]\n\nexport function PromptInput2Loading() {\n  const [loading, setLoading] = React.useState(true)\n\n  return (\n    <div className=\"mx-auto flex w-full max-w-lg flex-col gap-3\">\n      <PromptInput2\n        defaultValue=\"Summarize the latest vendor notes.\"\n        models={models}\n        defaultModel=\"sono-fast\"\n        loading={loading}\n        onStop={() => setLoading(false)}\n        onSubmit={() => setLoading(true)}\n      />\n      {!loading ? (\n        <button\n          type=\"button\"\n          className=\"cursor-pointer self-start text-xs font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline\"\n          onClick={() => setLoading(true)}\n        >\n          Resume loading\n        </button>\n      ) : null}\n    </div>\n  )\n}\n",
+      "target": "components/ai/prompt-input-2/prompt-input-2-02/prompt-input-2-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

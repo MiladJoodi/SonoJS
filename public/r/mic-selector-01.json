@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mic-selector-01",
+  "type": "registry:component",
+  "title": "Default",
+  "description": "Popover list of audio inputs. Opening requests mic permission so device names resolve.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "command",
+    "mic-selector",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "components/ai/mic-selector/mic-selector-01/mic-selector-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport {\n  MicSelector,\n  MicSelectorContent,\n  MicSelectorEmpty,\n  MicSelectorInput,\n  MicSelectorItem,\n  MicSelectorLabel,\n  MicSelectorList,\n  MicSelectorTrigger,\n  MicSelectorValue,\n} from \"@/components/ai/mic-selector\"\n\nexport function MicSelectorDefault() {\n  return (\n    <div className=\"flex w-full flex-col items-center justify-center gap-4 px-4 py-8\">\n      <MicSelector>\n        <MicSelectorTrigger className=\"w-full max-w-sm\">\n          <MicSelectorValue />\n        </MicSelectorTrigger>\n        <MicSelectorContent>\n          <MicSelectorInput />\n          <MicSelectorEmpty />\n          <MicSelectorList>\n            {(devices) =>\n              devices.map((device) => (\n                <MicSelectorItem key={device.deviceId} value={device.deviceId}>\n                  <MicSelectorLabel device={device} />\n                </MicSelectorItem>\n              ))\n            }\n          </MicSelectorList>\n        </MicSelectorContent>\n      </MicSelector>\n    </div>\n  )\n}\n",
+      "target": "components/ai/mic-selector/mic-selector-01/mic-selector-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

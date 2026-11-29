@@ -10,7 +10,10 @@ import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const examplesDir = path.join(root, "registry", "examples")
+const aiExamplesDir = path.join(root, "registry", "ai")
 const outRouter = path.join(root, "registry", "example-loaders.ts")
+
+/** @typedef {"examples" | "ai"} ExampleRoot */
 
 /** Must stay longest-first for id → folder matching (same idea as docs-variant-examples). */
 const FOLDER_ORDER = [
@@ -304,17 +307,32 @@ function discoverExampleDirs(dir, rel = "") {
 function walkExamples() {
   /** @type {Map<string, { id: string, fileBase: string, exportName: string }[]>} */
   const byFolder = new Map()
+  /** @type {Map<string, ExampleRoot>} */
+  const folderRoots = new Map()
   /** @type {string[]} */
   const errors = []
   /** @type {string[]} */
   const discoveredFolders = []
 
-  const folders = discoverExampleDirs(examplesDir).sort((a, b) =>
-    a.rel.localeCompare(b.rel)
-  )
+  /** @type {{ root: ExampleRoot, dir: string }[]} */
+  const scanRoots = [
+    { root: "examples", dir: examplesDir },
+    { root: "ai", dir: aiExamplesDir },
+  ]
 
-  for (const { rel: folder, abs: dir, slug } of folders) {
+  /** @type {{ rel: string, abs: string, slug: string, root: ExampleRoot }[]} */
+  const folders = []
+  for (const { root: exampleRoot, dir } of scanRoots) {
+    if (!fs.existsSync(dir)) continue
+    for (const entry of discoverExampleDirs(dir)) {
+      folders.push({ ...entry, root: exampleRoot })
+    }
+  }
+  folders.sort((a, b) => a.rel.localeCompare(b.rel))
+
+  for (const { rel: folder, abs: dir, slug, root: exampleRoot } of folders) {
     discoveredFolders.push(folder)
+    folderRoots.set(folder, exampleRoot)
     const files = fs
       .readdirSync(dir)
       .filter((f) => f.endsWith(".tsx") && f !== "index.tsx")
@@ -329,7 +347,10 @@ function walkExamples() {
       const source = fs.readFileSync(abs, "utf8")
       const candidates = findComponentExports(source)
       const picked = pickExport(candidates, slug, fileBase)
-      const id = `${slug}-${fileBase}`
+      let id = `${slug}-${fileBase}`
+      if (exampleRoot === "ai" && /^.+\-\d{2}$/.test(fileBase)) {
+        id = fileBase
+      }
 
       if (picked.error) {
         errors.push(`${folder}/${file}: ${picked.error}`)
@@ -341,7 +362,7 @@ function walkExamples() {
     byFolder.set(folder, list)
   }
 
-  return { byFolder, errors, discoveredFolders }
+  return { byFolder, errors, discoveredFolders, folderRoots }
 }
 
 function emitFolderLoaders(folder, entries) {
@@ -374,7 +395,7 @@ function emitFolderLoaders(folder, entries) {
   return lines.join("\n")
 }
 
-function emitRouter(folders) {
+function emitRouter(folders, folderRoots) {
   // Longest slug first for id → folder matching (`image-ring` before `image`)
   const ordered = [...FOLDER_ORDER]
   for (const f of folders) {
@@ -397,8 +418,9 @@ function emitRouter(folders) {
   ]
 
   for (const folder of [...folders].sort()) {
+    const root = folderRoots.get(folder) ?? "examples"
     lines.push(
-      `  ${JSON.stringify(folder)}: () => import(${JSON.stringify(`./examples/${folder}/_loaders`)}),`
+      `  ${JSON.stringify(folder)}: () => import(${JSON.stringify(`./${root}/${folder}/_loaders`)}),`
     )
   }
 
@@ -438,7 +460,7 @@ function emitRouter(folders) {
   return lines.join("\n")
 }
 
-const { byFolder, errors, discoveredFolders } = walkExamples()
+const { byFolder, errors, discoveredFolders, folderRoots } = walkExamples()
 
 if (errors.length > 0) {
   console.error("generate-example-loaders failed:\n")
@@ -453,23 +475,44 @@ for (const [folder, entries] of byFolder) {
   if (entries.length === 0) continue
   foldersWithExamples.push(folder)
   total += entries.length
-  const out = path.join(examplesDir, ...folder.split("/"), "_loaders.ts")
+  const rootDir =
+    folderRoots.get(folder) === "ai" ? aiExamplesDir : examplesDir
+  const out = path.join(rootDir, ...folder.split("/"), "_loaders.ts")
   fs.writeFileSync(out, emitFolderLoaders(folder, entries), "utf8")
+}
+
+function pruneStaleLoadersTree(baseDir, foldersWithExamples, rel = "") {
+  if (!fs.existsSync(baseDir)) return
+  const entries = fs.readdirSync(baseDir, { withFileTypes: true })
+  const folderKey = rel || ""
+  if (rel && !foldersWithExamples.includes(rel)) {
+    const stale = path.join(baseDir, "_loaders.ts")
+    if (fs.existsSync(stale)) fs.unlinkSync(stale)
+  }
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue
+    const nextRel = rel ? `${rel}/${entry.name}` : entry.name
+    pruneStaleLoadersTree(path.join(baseDir, entry.name), foldersWithExamples, nextRel)
+  }
 }
 
 // Remove stale _loaders.ts in folders that no longer have examples
 for (const folder of discoveredFolders) {
   if (foldersWithExamples.includes(folder)) continue
-  const stale = path.join(examplesDir, ...folder.split("/"), "_loaders.ts")
+  const rootDir =
+    folderRoots.get(folder) === "ai" ? aiExamplesDir : examplesDir
+  const stale = path.join(rootDir, ...folder.split("/"), "_loaders.ts")
   if (fs.existsSync(stale)) fs.unlinkSync(stale)
 }
+pruneStaleLoadersTree(aiExamplesDir, foldersWithExamples)
+pruneStaleLoadersTree(examplesDir, foldersWithExamples)
 
 if (total === 0) {
   console.error("generate-example-loaders: no examples found")
   process.exit(1)
 }
 
-fs.writeFileSync(outRouter, emitRouter(foldersWithExamples), "utf8")
+fs.writeFileSync(outRouter, emitRouter(foldersWithExamples, folderRoots), "utf8")
 console.log(
   `Wrote ${total} loaders across ${foldersWithExamples.length} folders → registry/example-loaders.ts`
 )

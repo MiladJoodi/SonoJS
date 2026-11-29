@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-03",
+  "type": "registry:component",
+  "title": "Description",
+  "description": "Put a duration, diff, or count in TraceDescription after the title.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "components/ai/trace/trace-03/trace-03.tsx",
+      "type": "registry:component",
+      "content": "import { FilePenIcon, SearchIcon, TerminalIcon } from \"lucide-react\"\n\nimport {\n  Trace,\n  TraceDescription,\n  TraceIcon,\n  TraceLine,\n  TraceTitle,\n} from \"@/components/ui/trace\"\n\nexport function TraceDescriptionExample() {\n  return (\n    <Trace className=\"w-full max-w-lg\">\n      <TraceLine>\n        <TraceIcon>\n          <FilePenIcon />\n        </TraceIcon>\n        <TraceTitle>\n          Edited components/settings/notification-preferences-form.tsx\n        </TraceTitle>\n        <TraceDescription>+48 −12</TraceDescription>\n      </TraceLine>\n      <TraceLine>\n        <TraceIcon>\n          <TerminalIcon />\n        </TraceIcon>\n        <TraceTitle>Ran pnpm test</TraceTitle>\n        <TraceDescription>14s</TraceDescription>\n      </TraceLine>\n      <TraceLine>\n        <TraceIcon>\n          <SearchIcon />\n        </TraceIcon>\n        <TraceTitle>Searched for useChat</TraceTitle>\n        <TraceDescription>8 results</TraceDescription>\n      </TraceLine>\n    </Trace>\n  )\n}\n",
+      "target": "components/ai/trace/trace-03/trace-03.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

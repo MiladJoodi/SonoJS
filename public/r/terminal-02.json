@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-02",
+  "type": "registry:component",
+  "title": "Complete",
+  "description": "Finished output with isStreaming={false} - no caret or status.",
+  "access": "public",
+  "dependencies": [
+    "ansi-to-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "spinner",
+    "terminal"
+  ],
+  "files": [
+    {
+      "path": "components/ai/terminal/terminal-02/terminal-02.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport {\n  Terminal,\n  TerminalActions,\n  TerminalContent,\n  TerminalCopyButton,\n  TerminalHeader,\n  TerminalTitle,\n} from \"@/components/ai/terminal\"\n\nconst OUTPUT = `$ npm run build\n\n✓ Compiled successfully in 1.2s\n✓ Generated static pages (3/3)\n✓ Build completed successfully!\n`\n\nexport function TerminalComplete() {\n  return (\n    <div className=\"mx-auto w-full max-w-2xl\">\n      <Terminal output={OUTPUT} isStreaming={false}>\n        <TerminalHeader>\n          <TerminalTitle>Build Output</TerminalTitle>\n          <TerminalActions>\n            <TerminalCopyButton />\n          </TerminalActions>\n        </TerminalHeader>\n        <TerminalContent />\n      </Terminal>\n    </div>\n  )\n}\n",
+      "target": "components/ai/terminal/terminal-02/terminal-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

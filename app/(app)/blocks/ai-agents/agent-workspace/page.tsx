@@ -1,6 +1,7 @@
 import {
   BlockExample,
   BlocksPageHeader,
+  ExampleRule,
 } from "@/components/blocks"
 import AgentWorkspace01 from "@/registry/blocks/ai-agents/agent-workspace/agent-workspace-01/agent-workspace"
 import ChatStarter01 from "@/registry/blocks/ai-agents/chat-starter/chat-starter-01/chat-starter"
@@ -12,19 +13,6 @@ export const metadata = blocksPageMetadata(
   "Agent Workspace",
   "Ready-to-use Agent Workspace and Chat Starter UI blocks for React and Tailwind. Preview variants and install with the SonoJS CLI."
 )
-
-function ExampleRule() {
-  return (
-    <div
-      role="separator"
-      className="h-px w-full"
-      style={{
-        backgroundImage:
-          "repeating-linear-gradient(to right, color-mix(in oklab, var(--foreground) 18%, transparent) 0 8px, transparent 8px 16px)",
-      }}
-    />
-  )
-}
 
 export default function BlockAgentWorkspaceDocsPage() {
   return (

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-activity-04",
+  "type": "registry:component",
+  "title": "Complete",
+  "description": "status=\"complete\" collapses by default - click the summary to expand.",
+  "access": "member",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "agent-activity",
+    "agent-disclosure"
+  ],
+  "files": [
+    {
+      "path": "components/ai/agent-activity/agent-activity-04/agent-activity-04.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport {\n  AgentActivity,\n  type AgentActivityItem,\n} from \"@/components/ai/agent-activity\"\n\nconst ITEMS: AgentActivityItem[] = [\n  {\n    id: \"s1\",\n    type: \"step\",\n    label: \"Reading flavor briefs\",\n    status: \"complete\",\n  },\n  {\n    id: \"s2\",\n    type: \"step\",\n    label: \"Scanning supplier lists\",\n    status: \"complete\",\n  },\n  {\n    id: \"s3\",\n    type: \"step\",\n    label: \"Comparing tasting notes\",\n    status: \"complete\",\n    meta: \"6 flavors\",\n  },\n  {\n    id: \"s4\",\n    type: \"step\",\n    label: \"Writing the scoop report\",\n    status: \"complete\",\n  },\n]\n\nexport function AgentActivityComplete() {\n  return (\n    <div className=\"mx-auto w-full max-w-md py-6\">\n      <AgentActivity\n        items={ITEMS}\n        status=\"complete\"\n        duration={4}\n        defaultOpen={false}\n      />\n    </div>\n  )\n}\n",
+      "target": "components/ai/agent-activity/agent-activity-04/agent-activity-04.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

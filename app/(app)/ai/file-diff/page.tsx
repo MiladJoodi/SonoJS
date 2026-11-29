@@ -1,19 +1,28 @@
+import * as React from "react"
+
+import { FileDiffDefault } from "@/registry/ai/file-diff/file-diff-01/file-diff-01"
+import { FileDiffComplete } from "@/registry/ai/file-diff/file-diff-02/file-diff-02"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata("file-diff", "File Diff")
 
 const exampleDefs = [
   {
-    name: "file-diff-default",
+    name: "file-diff-01",
     title: "Streaming",
     description:
       "Lines stream in while `status=\"streaming\"`, then settle to complete. Replay remounts the cycle.",
@@ -21,7 +30,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react", "motion", "shiki"],
   },
   {
-    name: "file-diff-complete",
+    name: "file-diff-02",
     title: "Complete",
     description:
       "A finished diff with copy support and `collapseOnComplete={false}`.",
@@ -30,25 +39,12 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import { FileDiff } from "@/components/sonojs/file-diff"
+const previews = {
+  "file-diff-01": FileDiffDefault,
+  "file-diff-02": FileDiffComplete,
+} as const
 
-export function Example() {
-  return (
-    <FileDiff
-      file="src/app.ts"
-      status="complete"
-      lines={[
-        { id: "1", type: "removed", oldLine: 1, content: "const x = 1" },
-        { id: "2", type: "added", newLine: 1, content: "const x = 2" },
-      ]}
-      copyText="- const x = 1\\n+ const x = 2"
-    />
-  )
-}`
-
-export default async function FileDiffDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function FileDiffDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -66,16 +62,33 @@ export default async function FileDiffDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="file-diff" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource title="file-diff.tsx" lang="tsx" code={usageSource} />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

@@ -1,12 +1,23 @@
+import * as React from "react"
+
+import { AgentActivity2Steps } from "@/registry/ai/agent-activity-2/agent-activity-2-01/agent-activity-2-01"
+import { AgentActivity2Reasoning } from "@/registry/ai/agent-activity-2/agent-activity-2-02/agent-activity-2-02"
+import { AgentActivity2Search } from "@/registry/ai/agent-activity-2/agent-activity-2-03/agent-activity-2-03"
+import { AgentActivity2Coding } from "@/registry/ai/agent-activity-2/agent-activity-2-04/agent-activity-2-04"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata(
@@ -16,28 +27,28 @@ export const metadata = aiDocsMetadata(
 
 const exampleDefs = [
   {
-    name: "agent-activity-2-steps",
+    name: "agent-activity-2-01",
     title: "Steps",
     description:
       "Auto-advancing checklist with a shimmer status and expandable timeline. Replay remounts the stage cycle.",
     npmRequires: ["lucide-react"],
   },
   {
-    name: "agent-activity-2-reasoning",
+    name: "agent-activity-2-02",
     title: "Reasoning",
     description:
       "`variant=\"reasoning\"` shows longer muted thought lines as the agent works.",
     npmRequires: ["lucide-react"],
   },
   {
-    name: "agent-activity-2-search",
+    name: "agent-activity-2-03",
     title: "Search",
     description:
       "`variant=\"search\"` lists web results with a query row and external links.",
     npmRequires: ["lucide-react"],
   },
   {
-    name: "agent-activity-2-coding",
+    name: "agent-activity-2-04",
     title: "Coding",
     description:
       "`variant=\"coding\"` shows tool rows (read / edit / run) with selectable press state.",
@@ -45,16 +56,14 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import { AgentActivity2 } from "@/components/sonojs/agent-activity-2"
+const previews = {
+  "agent-activity-2-01": AgentActivity2Steps,
+  "agent-activity-2-02": AgentActivity2Reasoning,
+  "agent-activity-2-03": AgentActivity2Search,
+  "agent-activity-2-04": AgentActivity2Coding,
+} as const
 
-export function Example() {
-  return <AgentActivity2 variant="steps" />
-}
-`
-
-export default async function AgentActivity2DocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function AgentActivity2DocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -68,20 +77,33 @@ export default async function AgentActivity2DocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="agent-activity-2" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="agent-activity-2.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

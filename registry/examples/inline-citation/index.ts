@@ -1,1 +1,0 @@
-export { InlineCitationDefault } from "./default"

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-diff-01",
+  "type": "registry:component",
+  "title": "Streaming",
+  "description": "Lines stream in while status=\"streaming\", then settle to complete. Replay remounts the cycle.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "shiki"
+  ],
+  "registryDependencies": [
+    "agent-code",
+    "agent-disclosure",
+    "file-diff"
+  ],
+  "files": [
+    {
+      "path": "components/ai/file-diff/file-diff-01/file-diff-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcwIcon } from \"lucide-react\"\n\nimport {\n  FileDiff,\n  type FileDiffLine,\n  type FileDiffStatus,\n} from \"@/components/ai/file-diff\"\n\nconst FULL_LINES: FileDiffLine[] = [\n  {\n    id: \"1\",\n    type: \"context\",\n    oldLine: 12,\n    newLine: 12,\n    content: \"export function rankVendors(list: Vendor[]) {\",\n  },\n  {\n    id: \"2\",\n    type: \"removed\",\n    oldLine: 13,\n    content: \"  return list.sort((a, b) => a.name.localeCompare(b.name))\",\n  },\n  {\n    id: \"3\",\n    type: \"added\",\n    newLine: 13,\n    content: \"  return list\",\n  },\n  {\n    id: \"4\",\n    type: \"added\",\n    newLine: 14,\n    content: \"    .filter((v) => v.inStock)\",\n  },\n  {\n    id: \"5\",\n    type: \"added\",\n    newLine: 15,\n    content: \"    .sort((a, b) => b.score - a.score)\",\n  },\n  {\n    id: \"6\",\n    type: \"context\",\n    oldLine: 14,\n    newLine: 16,\n    content: \"}\",\n  },\n]\n\nconst COPY = FULL_LINES.map((line) => {\n  const mark =\n    line.type === \"added\" ? \"+\" : line.type === \"removed\" ? \"-\" : \" \"\n  return `${mark}${line.content}`\n}).join(\"\\n\")\n\nexport function FileDiffDefault() {\n  const [replay, setReplay] = React.useState(0)\n  const [lines, setLines] = React.useState<FileDiffLine[]>([])\n  const [status, setStatus] = React.useState<FileDiffStatus>(\"streaming\")\n  const done = status === \"complete\"\n\n  React.useEffect(() => {\n    setLines([])\n    setStatus(\"streaming\")\n    let i = 0\n    const id = window.setInterval(() => {\n      i += 1\n      setLines(FULL_LINES.slice(0, i))\n      if (i >= FULL_LINES.length) {\n        window.clearInterval(id)\n        window.setTimeout(() => setStatus(\"complete\"), 400)\n      }\n    }, 280)\n    return () => window.clearInterval(id)\n  }, [replay])\n\n  return (\n    <div className=\"mx-auto flex min-h-[22rem] w-full max-w-lg flex-col gap-3\">\n      <FileDiff\n        key={replay}\n        file=\"src/lib/vendors.ts\"\n        lines={lines}\n        status={status}\n        collapseOnComplete={false}\n        copyText={COPY}\n        defaultOpen\n      />\n      <button\n        type=\"button\"\n        onClick={() => setReplay((n) => n + 1)}\n        tabIndex={done ? undefined : -1}\n        aria-hidden={!done}\n        className={\n          done\n            ? \"inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n            : \"invisible pointer-events-none inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n        }\n      >\n        <RotateCcwIcon className=\"size-3.5\" />\n        Replay\n      </button>\n    </div>\n  )\n}\n",
+      "target": "components/ai/file-diff/file-diff-01/file-diff-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

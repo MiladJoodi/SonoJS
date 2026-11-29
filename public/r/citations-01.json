@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citations-01",
+  "type": "registry:component",
+  "title": "Inline + disclosure",
+  "description": "Superscript Citation markers jump into a live Sources list with local favicons. Replay remounts.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "agent-disclosure",
+    "citations"
+  ],
+  "files": [
+    {
+      "path": "components/ai/citations/citations-01/citations-01.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcwIcon } from \"lucide-react\"\n\nimport {\n  Citation,\n  Citations,\n  citationIcons,\n  type CitationItem,\n} from \"@/components/ai/citations\"\n\nconst PREFIX = \"scoop-sources\"\n\nconst FULL: CitationItem[] = [\n  {\n    id: \"wiki\",\n    title: \"Ice cream\",\n    domain: \"wikipedia.org\",\n    url: \"#scoop-sources-wiki\",\n    icon: citationIcons.wiki,\n  },\n  {\n    id: \"seriouseats\",\n    title: \"The Science of the Best Chocolate Ice Cream\",\n    domain: \"seriouseats.com\",\n    url: \"#scoop-sources-seriouseats\",\n    icon: citationIcons.seriouseats,\n  },\n  {\n    id: \"nyt\",\n    title: \"How to Make Ice Cream Without a Machine\",\n    domain: \"nytimes.com\",\n    url: \"#scoop-sources-nyt\",\n    icon: citationIcons.nyt,\n  },\n]\n\nexport function CitationsDefault() {\n  const [replay, setReplay] = React.useState(0)\n  const [items, setItems] = React.useState<CitationItem[]>([])\n  const [open, setOpen] = React.useState(true)\n  const done = items.length >= FULL.length\n\n  React.useEffect(() => {\n    setItems([])\n    setOpen(true)\n    let i = 0\n    const id = window.setInterval(() => {\n      i += 1\n      setItems(FULL.slice(0, i))\n      if (i >= FULL.length) window.clearInterval(id)\n    }, 480)\n    return () => window.clearInterval(id)\n  }, [replay])\n\n  return (\n    <div className=\"mx-auto flex min-h-[18rem] w-full max-w-lg flex-col gap-4\">\n      <p className=\"text-sm leading-relaxed text-foreground/85\">\n        Summer demand spikes for stone-fruit flavors - peach and apricot lead\n        <Citation citationId=\"wiki\" index={1} idPrefix={PREFIX} />\n        . Check cone inventory before promoting a waffle-bowl special\n        <Citation citationId=\"seriouseats\" index={2} idPrefix={PREFIX} />\n        .\n      </p>\n      <Citations\n        key={replay}\n        citations={items}\n        idPrefix={PREFIX}\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Sources\"\n      />\n      <button\n        type=\"button\"\n        onClick={() => setReplay((n) => n + 1)}\n        tabIndex={done ? undefined : -1}\n        aria-hidden={!done}\n        className={\n          done\n            ? \"inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n            : \"invisible pointer-events-none inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n        }\n      >\n        <RotateCcwIcon className=\"size-3.5\" />\n        Replay\n      </button>\n    </div>\n  )\n}\n",
+      "target": "components/ai/citations/citations-01/citations-01.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

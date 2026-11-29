@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-04",
+  "type": "registry:component",
+  "title": "Collapsible",
+  "description": "Wrap the line in TraceCollapsible to reveal detail under the row.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "agent-code-block",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "components/ai/trace/trace-04/trace-04.tsx",
+      "type": "registry:component",
+      "content": "import { TerminalIcon } from \"lucide-react\"\n\nimport {\n  CodeBlock,\n  CodeBlockContent,\n} from \"@/components/ui/code-block\"\nimport {\n  Trace,\n  TraceCollapsible,\n  TraceCollapsibleContent,\n  TraceCollapsibleTrigger,\n  TraceIcon,\n  TraceLine,\n  TraceTitle,\n} from \"@/components/ui/trace\"\n\nexport function TraceCollapsibleExample() {\n  return (\n    <Trace className=\"w-full max-w-md\">\n      <TraceCollapsible>\n        <TraceCollapsibleTrigger>\n          <TraceLine>\n            <TraceIcon>\n              <TerminalIcon />\n            </TraceIcon>\n            <TraceTitle>Ran node --version</TraceTitle>\n          </TraceLine>\n        </TraceCollapsibleTrigger>\n        <TraceCollapsibleContent>\n          <CodeBlock>\n            <CodeBlockContent wrap>{`$ node --version\nv24.18.0`}</CodeBlockContent>\n          </CodeBlock>\n        </TraceCollapsibleContent>\n      </TraceCollapsible>\n    </Trace>\n  )\n}\n",
+      "target": "components/ai/trace/trace-04/trace-04.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

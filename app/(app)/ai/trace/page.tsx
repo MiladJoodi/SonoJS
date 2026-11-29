@@ -1,11 +1,27 @@
+import * as React from "react"
+
+import { TraceDefault } from "@/registry/ai/trace/trace-01/trace-01"
+import { TraceStatus } from "@/registry/ai/trace/trace-02/trace-02"
+import { TraceDescriptionExample } from "@/registry/ai/trace/trace-03/trace-03"
+import { TraceCollapsibleExample } from "@/registry/ai/trace/trace-04/trace-04"
+import { TraceOpen } from "@/registry/ai/trace/trace-05/trace-05"
+import { TraceLink } from "@/registry/ai/trace/trace-06/trace-06"
+import { TraceGroup } from "@/registry/ai/trace/trace-07/trace-07"
+import { TraceSources } from "@/registry/ai/trace/trace-08/trace-08"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
 import {
   ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
 
 import { aiDocsMetadata } from "@/lib/seo"
 
@@ -13,28 +29,28 @@ export const metadata = aiDocsMetadata("trace", "Trace")
 
 const exampleDefs = [
   {
-    name: "trace-default",
+    name: "trace-01",
     title: "Basic",
     description:
       "A `TraceLine` with an icon and title - plain text when nothing expands.",
     npmRequires: ["lucide-react"],
   },
   {
-    name: "trace-status",
+    name: "trace-02",
     title: "Status",
     description:
       'Set `status` to `running`, `error`, or `pending` (omit for finished work).',
     npmRequires: ["lucide-react"],
   },
   {
-    name: "trace-description",
+    name: "trace-03",
     title: "Description",
     description:
       "Put a duration, diff, or count in `TraceDescription` after the title.",
     npmRequires: ["lucide-react"],
   },
   {
-    name: "trace-collapsible",
+    name: "trace-04",
     title: "Collapsible",
     description:
       "Wrap the line in `TraceCollapsible` to reveal detail under the row.",
@@ -42,7 +58,7 @@ const exampleDefs = [
     npmRequires: ["lucide-react"],
   },
   {
-    name: "trace-open",
+    name: "trace-05",
     title: "Open State",
     description:
       "Control expansion with `open` / `onOpenChange`, or start open with `defaultOpen`.",
@@ -50,48 +66,26 @@ const exampleDefs = [
     npmRequires: ["lucide-react"],
   },
   {
-    name: "trace-link",
+    name: "trace-06",
     title: "Link",
     description:
       "Wrap a `TraceLine` in an anchor; add an arrow icon and sr-only new-tab note.",
     npmRequires: ["lucide-react"],
   },
   {
-    name: "trace-group",
+    name: "trace-07",
     title: "Group",
     description: "Stack related steps in one `Trace` list.",
     npmRequires: ["lucide-react"],
   },
   {
-    name: "trace-sources",
+    name: "trace-08",
     title: "Sources",
     description:
       "A collapsible summary whose detail is a nested `Trace` of link rows.",
     npmRequires: ["lucide-react"],
   },
 ]
-
-const usageSource = `import { SearchIcon } from "lucide-react"
-
-import {
-  Trace,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from "@/components/ui/trace"
-
-export function Example() {
-  return (
-    <Trace>
-      <TraceLine>
-        <TraceIcon>
-          <SearchIcon />
-        </TraceIcon>
-        <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
-      </TraceLine>
-    </Trace>
-  )
-}`
 
 const compositionSource = `Trace
 └── TraceLine
@@ -117,9 +111,18 @@ const directionSource = `// Logical layout: start/end padding, border-s, ms/me, 
   </TraceCollapsible>
 </Trace>`
 
-export default async function TraceDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
+const previews = {
+  "trace-01": TraceDefault,
+  "trace-02": TraceStatus,
+  "trace-03": TraceDescriptionExample,
+  "trace-04": TraceCollapsibleExample,
+  "trace-05": TraceOpen,
+  "trace-06": TraceLink,
+  "trace-07": TraceGroup,
+  "trace-08": TraceSources,
+} as const
 
+export default function TraceDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -127,20 +130,42 @@ export default async function TraceDocsPage() {
         pathname="/ai/trace"
         description={
           <p className="leading-relaxed text-muted-foreground">
-          Rows for agent steps - reasoning, tool calls, sources, and plans.
-          Each line shares the same shape; wrap it in a collapsible, link, or
-          overlay trigger to add behavior. Use Message for replies and Marker
-          for notes between turns. Layout uses logical properties so nested
-          borders and chevrons stay correct in RTL.
-        </p>
+            Rows for agent steps - reasoning, tool calls, sources, and plans.
+            Each line shares the same shape; wrap it in a collapsible, link, or
+            overlay trigger to add behavior. Use Message for replies and Marker
+            for notes between turns. Layout uses logical properties so nested
+            borders and chevrons stay correct in RTL.
+          </p>
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="trace" />
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Composition</h2>
@@ -149,11 +174,6 @@ export default async function TraceDocsPage() {
           lang="tsx"
           code={compositionSource}
         />
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource title="trace.tsx" lang="tsx" code={usageSource} />
       </section>
 
       <section className="space-y-3">

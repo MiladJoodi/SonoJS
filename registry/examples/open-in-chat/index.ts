@@ -1,1 +1,0 @@
-export { OpenInChatDefault } from "./default"

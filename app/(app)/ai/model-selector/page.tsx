@@ -1,12 +1,20 @@
+import * as React from "react"
+
+import { ModelSelectorDefault } from "@/registry/ai/model-selector/model-selector-01/model-selector-01"
+
+
+
+
+
+import { ExampleRule } from "@/components/blocks"
+import { AiExample, ExampleDescription } from "@/components/ai"
+import { buildAiExampleUsage } from "@/lib/ai-example-usage"
+import { aiExampleExportName } from "@/lib/ai-example-page-sources"
+
 import {
-  ComponentSource,
-  ComponentVariantPreview,
   DocsApiProps,
-  DocsInstallation,
   DocsPageHeader,
 } from "@/components/docs"
-import { withVariantCode } from "@/lib/docs-variant-examples"
-
 import { aiDocsMetadata } from "@/lib/seo"
 
 export const metadata = aiDocsMetadata(
@@ -16,7 +24,7 @@ export const metadata = aiDocsMetadata(
 
 const exampleDefs = [
   {
-    name: "model-selector-default",
+    name: "model-selector-01",
     title: "Default",
     description:
       "Searchable dialog of models grouped by provider, with chef and host logos.",
@@ -25,58 +33,11 @@ const exampleDefs = [
   },
 ]
 
-const usageSource = `import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import {
-  ModelSelector,
-  ModelSelectorContent,
-  ModelSelectorInput,
-  ModelSelectorList,
-  ModelSelectorEmpty,
-  ModelSelectorGroup,
-  ModelSelectorItem,
-  ModelSelectorLogo,
-  ModelSelectorName,
-  ModelSelectorTrigger,
-} from "@/components/sonojs/model-selector"
+const previews = {
+  "model-selector-01": ModelSelectorDefault,
+} as const
 
-export function Example() {
-  const [open, setOpen] = useState(false)
-  const [selected, setSelected] = useState("gpt-4o")
-
-  return (
-    <ModelSelector open={open} onOpenChange={setOpen}>
-      <ModelSelectorTrigger asChild>
-        <Button variant="outline" className="w-[200px] justify-between">
-          <ModelSelectorLogo provider="openai" />
-          <ModelSelectorName>GPT-4o</ModelSelectorName>
-        </Button>
-      </ModelSelectorTrigger>
-      <ModelSelectorContent>
-        <ModelSelectorInput placeholder="Search models..." />
-        <ModelSelectorList>
-          <ModelSelectorEmpty>No models found.</ModelSelectorEmpty>
-          <ModelSelectorGroup heading="OpenAI">
-            <ModelSelectorItem
-              value="gpt-4o"
-              onSelect={() => {
-                setSelected("gpt-4o")
-                setOpen(false)
-              }}
-            >
-              <ModelSelectorLogo provider="openai" />
-              <ModelSelectorName>GPT-4o</ModelSelectorName>
-            </ModelSelectorItem>
-          </ModelSelectorGroup>
-        </ModelSelectorList>
-      </ModelSelectorContent>
-    </ModelSelector>
-  )
-}`
-
-export default async function ModelSelectorDocsPage() {
-  const examples = await withVariantCode(exampleDefs)
-
+export default function ModelSelectorDocsPage() {
   return (
     <article className="w-full min-w-0 space-y-10">
       <DocsPageHeader
@@ -90,20 +51,33 @@ export default async function ModelSelectorDocsPage() {
         }
       />
 
-      <section className="space-y-4">
-        <ComponentVariantPreview examples={examples} />
-      </section>
-
-      <DocsInstallation name="model-selector" />
-
-      <section className="space-y-3">
-        <h2 className="text-h3">Usage</h2>
-        <ComponentSource
-          title="model-selector.tsx"
-          lang="tsx"
-          code={usageSource}
-        />
-      </section>
+      <div className="flex flex-col gap-8">
+        {exampleDefs.map((item, index) => {
+          const Preview = previews[item.name as keyof typeof previews]
+          const exportName = aiExampleExportName(item.name)
+          const usage = exportName
+            ? buildAiExampleUsage(item.name, exportName)
+            : []
+          return (
+            <React.Fragment key={item.name}>
+              {index > 0 ? <ExampleRule /> : null}
+              <section className="space-y-3">
+                <div className="space-y-1">
+                  <h2 className="text-h3">{item.title}</h2>
+                  {item.description ? (
+                    <p className="text-sm text-muted-foreground">
+                      <ExampleDescription text={item.description} />
+                    </p>
+                  ) : null}
+                </div>
+                <AiExample name={item.name} title={item.name} usage={usage}>
+                  <Preview />
+                </AiExample>
+              </section>
+            </React.Fragment>
+          )
+        })}
+      </div>
 
       <section className="space-y-3">
         <h2 className="text-h3">Props</h2>

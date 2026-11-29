@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-approval-02",
+  "type": "registry:component",
+  "title": "Pending",
+  "description": "Terminal tool call with parameters open - same approve flow as Running.",
+  "access": "public",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "shiki"
+  ],
+  "registryDependencies": [
+    "agent-code",
+    "agent-disclosure",
+    "tool-approval"
+  ],
+  "files": [
+    {
+      "path": "components/ai/tool-approval/tool-approval-02/tool-approval-02.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcwIcon } from \"lucide-react\"\n\nimport {\n  ToolApproval,\n  ToolApprovalCode,\n  type ToolApprovalStatus,\n} from \"@/components/ai/tool-approval\"\n\nconst PENDING_TITLE = \"Allow this tool to run?\"\nconst ACTIVE_TITLE = \"Terminal access\"\n\nexport function ToolApprovalDefault() {\n  const [status, setStatus] = React.useState<ToolApprovalStatus>(\"pending\")\n  const [title, setTitle] = React.useState(PENDING_TITLE)\n\n  const runApproveFlow = React.useCallback(() => {\n    setTitle(ACTIVE_TITLE)\n    setStatus(\"approving\")\n  }, [])\n\n  React.useEffect(() => {\n    if (status !== \"approving\") return\n    const t = window.setTimeout(() => setStatus(\"approved\"), 700)\n    return () => window.clearTimeout(t)\n  }, [status])\n\n  React.useEffect(() => {\n    if (status !== \"approved\") return\n    const t = window.setTimeout(() => setStatus(\"running\"), 400)\n    return () => window.clearTimeout(t)\n  }, [status])\n\n  React.useEffect(() => {\n    if (status !== \"running\") return\n    const t = window.setTimeout(() => setStatus(\"complete\"), 1200)\n    return () => window.clearTimeout(t)\n  }, [status])\n\n  const reset = React.useCallback(() => {\n    setTitle(PENDING_TITLE)\n    setStatus(\"pending\")\n  }, [])\n\n  return (\n    <div className=\"mx-auto flex w-full max-w-md flex-col gap-3\">\n      <ToolApproval\n        tool=\"terminal.run\"\n        title={title}\n        description=\"The agent wants to run the project test suite in the current workspace.\"\n        status={status}\n        defaultOpen\n        parameters={[\n          {\n            id: \"command\",\n            label: \"Command\",\n            value: (\n              <ToolApprovalCode\n                language=\"bash\"\n                code={`bun test tests/a11y.test.tsx`}\n              />\n            ),\n          },\n          {\n            id: \"cwd\",\n            label: \"Directory\",\n            value: \"ui-components\",\n          },\n        ]}\n        onApprove={runApproveFlow}\n        onAlwaysAllow={runApproveFlow}\n        onDeny={() => setStatus(\"denied\")}\n      />\n      {status === \"complete\" || status === \"denied\" ? (\n        <button\n          type=\"button\"\n          onClick={reset}\n          className=\"inline-flex cursor-pointer items-center gap-1.5 self-start text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n        >\n          <RotateCcwIcon className=\"size-3.5\" />\n          Replay\n        </button>\n      ) : null}\n    </div>\n  )\n}\n",
+      "target": "components/ai/tool-approval/tool-approval-02/tool-approval-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}

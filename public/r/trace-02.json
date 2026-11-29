@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-02",
+  "type": "registry:component",
+  "title": "Status",
+  "description": "Set status to running, error, or pending (omit for finished work).",
+  "access": "public",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "components/ai/trace/trace-02/trace-02.tsx",
+      "type": "registry:component",
+      "content": "import {\n  CircleAlertIcon,\n  CircleCheckIcon,\n  CircleDashedIcon,\n  LoaderCircleIcon,\n} from \"lucide-react\"\n\nimport {\n  Trace,\n  TraceIcon,\n  TraceLine,\n  TraceTitle,\n} from \"@/components/ui/trace\"\n\nexport function TraceStatus() {\n  return (\n    <Trace className=\"w-full max-w-md\">\n      <TraceLine>\n        <TraceIcon>\n          <CircleCheckIcon />\n        </TraceIcon>\n        <TraceTitle>Ran pnpm install</TraceTitle>\n      </TraceLine>\n      <TraceLine status=\"error\">\n        <TraceIcon>\n          <CircleAlertIcon />\n        </TraceIcon>\n        <TraceTitle>Failed to run pnpm lint</TraceTitle>\n      </TraceLine>\n      <TraceLine status=\"running\">\n        <TraceIcon>\n          <LoaderCircleIcon className=\"animate-spin\" />\n        </TraceIcon>\n        <TraceTitle>Running pnpm build</TraceTitle>\n      </TraceLine>\n      <TraceLine status=\"pending\">\n        <TraceIcon>\n          <CircleDashedIcon />\n        </TraceIcon>\n        <TraceTitle>Run pnpm test</TraceTitle>\n      </TraceLine>\n    </Trace>\n  )\n}\n",
+      "target": "components/ai/trace/trace-02/trace-02.tsx"
+    }
+  ],
+  "version": "0.1.0+8dba7a422e3d",
+  "generatedAt": "2026-11-29T09:40:36.882Z"
+}
