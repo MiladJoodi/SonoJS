@@ -42,7 +42,7 @@ const SignaturePad = React.forwardRef<SignaturePadHandle, SignaturePadProps>(
   function SignaturePad(
     {
       className,
-      penColor = "#0a0a0a",
+      penColor,
       strokeWidth = 2,
       backgroundColor = "transparent",
       disabled = false,
@@ -106,7 +106,9 @@ const SignaturePad = React.forwardRef<SignaturePadHandle, SignaturePadProps>(
     if (!canvas) return
 
     const options: SignaturePadOptions = {
-      penColor,
+      // Keep the default ink readable in both themes. Consumers can still
+      // provide an explicit penColor when a fixed brand color is needed.
+      penColor: penColor ?? getComputedStyle(rootRef.current ?? canvas).color,
       minWidth: Math.max(0.5, strokeWidth * 0.5),
       maxWidth: strokeWidth * 1.5,
       backgroundColor,
@@ -212,7 +214,7 @@ const SignaturePad = React.forwardRef<SignaturePadHandle, SignaturePadProps>(
       data-invalid={invalid ? "" : undefined}
       data-empty={empty ? "" : undefined}
       className={cn(
-        "relative h-48 w-full touch-none overflow-hidden rounded-[12px] border border-border/70 bg-card",
+        "relative h-48 w-full touch-none overflow-hidden rounded-[12px] border border-border/70 bg-card text-foreground",
         invalid && "border-destructive",
         disabled && "pointer-events-none opacity-50",
         className
