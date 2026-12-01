@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dot Grid</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #090807; }
+    body { min-height: 100vh; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="grid" aria-label="Interactive dot grid"></canvas>
+  <script>
+    (() => {
+      const canvas = document.getElementById('grid');
+      const ctx = canvas.getContext('2d');
+      const base = [61, 54, 49], hot = [255, 120, 79];
+      const gap = 24, dotSize = 1.6, radius = 120, speed = 0.3, life = 2600;
+      const ringWidth = Math.max(gap * 0.9, 18), levels = 8;
+      let width = 0, height = 0, cols = 0, rows = 0, px, py, level, frame = 0, visible = true;
+      let pointer = null, lastEmit = -Infinity, lastPointer = -Infinity;
+      const ripples = [];
+      const palette = Array.from({length: levels}, (_, i) => {
+        const k = (i + 1) / levels;
+        return `rgb(${Math.round(base[0] + (hot[0] - base[0]) * k)},${Math.round(base[1] + (hot[1] - base[1]) * k)},${Math.round(base[2] + (hot[2] - base[2]) * k)})`;
+      });
+      function resize() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        width = canvas.clientWidth; height = canvas.clientHeight;
+        canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.max(1, Math.floor(width / gap) + 1); rows = Math.max(1, Math.floor(height / gap) + 1);
+        px = new Float32Array(cols * rows); py = new Float32Array(cols * rows); level = new Int8Array(cols * rows);
+      }
+      function local(e) {
+        const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        return x >= 0 && y >= 0 && x <= r.width && y <= r.height ? {x, y} : null;
+      }
+      function draw(t) {
+        if (pointer && t - lastEmit > 900) { ripples.push({x:pointer.x, y:pointer.y, born:t, strength:1}); lastEmit = t; }
+        else if (!pointer && t - lastPointer > 1500 && t - lastEmit > 2200) { ripples.push({x:Math.random()*width, y:Math.random()*height, born:t, strength:.85}); lastEmit=t; }
+        for (let i=ripples.length-1; i>=0; i--) if (t-ripples[i].born > life) ripples.splice(i,1);
+        const ox=(width-(cols-1)*gap)/2, oy=(height-(rows-1)*gap)/2; let idx=0;
+        for(let r=0;r<rows;r++) for(let c=0;c<cols;c++,idx++) {
+          const x=ox+c*gap, y=oy+r*gap; let k=0, dx=0, dy=0;
+          if(pointer){const d=Math.hypot(x-pointer.x,y-pointer.y);if(d<radius)k+=(1-d/radius)**2;}
+          for(const p of ripples){const age=t-p.born,d=Math.hypot(x-p.x,y-p.y),off=d-age*speed;if(Math.abs(off)>ringWidth*2.5)continue;const wave=Math.exp(-(off*off)/(2*ringWidth*ringWidth))*(1-age/life)*p.strength;k+=wave;if(d>.001){const push=wave*gap*.2;dx+=((x-p.x)/d)*push;dy+=((y-p.y)/d)*push;}}
+          px[idx]=x+dx;py[idx]=y+dy;level[idx]=k<.04?-1:Math.min(levels-1,Math.floor(Math.min(1,k)*levels));
+        }
+        ctx.clearRect(0,0,width,height);
+        for(let l=-1;l<levels;l++){const rad=dotSize*(1+(l<0?0:(l+1)/levels)*1.4);ctx.beginPath();let any=false;for(let i=0;i<cols*rows;i++)if(level[i]===l){any=true;ctx.moveTo(px[i]+rad,py[i]);ctx.arc(px[i],py[i],rad,0,Math.PI*2);}if(any){ctx.fillStyle=l<0?`rgb(${base})`:palette[l];ctx.fill();}}
+        if(visible) frame=requestAnimationFrame(draw);
+      }
+      addEventListener('resize', resize); addEventListener('pointermove', e=>{const p=local(e);if(p&&!pointer)lastEmit=-Infinity;pointer=p;if(p)lastPointer=performance.now();},{passive:true});
+      addEventListener('pointerdown',e=>{const p=local(e);if(p){const n=performance.now();ripples.push({x:p.x,y:p.y,born:n,strength:1.5});lastEmit=n;lastPointer=n;}},{passive:true});
+      addEventListener('pointerout',e=>{if(!e.relatedTarget)pointer=null});
+      new ResizeObserver(resize).observe(canvas); new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!frame)frame=requestAnimationFrame(draw)}).observe(canvas);
+      resize(); frame=requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>

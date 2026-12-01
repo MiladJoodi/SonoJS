@@ -19,21 +19,23 @@ export type BackgroundsNavGroup = {
 /** Spotlight group - first in the sidebar (New badges, no heading); excluded from prev/next. */
 export const BACKGROUNDS_FEATURED_GROUP = "Featured"
 
+/** Newest backgrounds shown first in the sidebar spotlight. */
+const NEW_BACKGROUND_ORDER = [
+  "orb",
+  "plasma",
+  "meteors",
+  "dot-grid",
+  "constellation",
+]
+
 /** Spotlight set - sidebar first with New badges + gallery pin. */
 export function isBackgroundSpotlight(id: string) {
   return (
-    id === "embers" ||
-    id === "event-horizon-study" ||
-    id === "galaxy-forge" ||
-    id === "halcyon" ||
-    id === "harmonia" ||
-    id === "ink-flow" ||
-    id === "moth-lamp" ||
-    id === "neon-circuit" ||
-    id === "koi-pond" ||
-    id === "noir-terminal" ||
-    id === "reef" ||
-    id === "tidepool"
+    id === "orb" ||
+    id === "plasma" ||
+    id === "meteors" ||
+    id === "dot-grid" ||
+    id === "constellation"
   )
 }
 
@@ -47,7 +49,16 @@ const allBackgroundPages: BackgroundsNavPage[] = [...backgroundsCatalog]
 
 const featuredBackgroundPages: BackgroundsNavPage[] = [...backgroundsCatalog]
   .filter((e) => isBackgroundSpotlight(e.id))
-  .sort((a, b) => a.title.localeCompare(b.title))
+  .sort((a, b) => {
+    const ai = NEW_BACKGROUND_ORDER.indexOf(a.id)
+    const bi = NEW_BACKGROUND_ORDER.indexOf(b.id)
+    if (ai >= 0 || bi >= 0) {
+      if (ai < 0) return 1
+      if (bi < 0) return -1
+      return ai - bi
+    }
+    return a.title.localeCompare(b.title)
+  })
   .map((e) => ({
     title: e.title,
     href: backgroundHref(e.id),
