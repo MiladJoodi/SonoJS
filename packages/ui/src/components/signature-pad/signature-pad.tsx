@@ -147,7 +147,7 @@ const SignaturePad = React.forwardRef<SignaturePadHandle, SignaturePadProps>(
   React.useEffect(() => {
     const pad = padRef.current
     if (!pad) return
-    pad.penColor = penColor
+    pad.penColor = penColor ?? "currentColor"
     pad.minWidth = Math.max(0.5, strokeWidth * 0.5)
     pad.maxWidth = strokeWidth * 1.5
     pad.backgroundColor = backgroundColor
