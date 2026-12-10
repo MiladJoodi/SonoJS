@@ -2004,6 +2004,69 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-ecommerce-17",
+    title: "Pliko",
+    tagline:
+      "Fold one way. - Premium folding e-bike product configurator.",
+    description:
+      "Pliko is a cinematic folding e-bike product configurator by SonoJS (demo brand: Pliko). Zero-build static HTML/CSS/vanilla JavaScript with a quiet editorial layout, local display fonts, and a product stage built around five Fold models: Air, One, Blue, Sand, and Dusk. Browse the bike carousel with arrows, wheel gestures, drag, or keyboard controls; open Configure the bike to choose wheels, saddle, handlebar, and basket finishes; and use the plus action to send a selected bike into the demo bag. Frontend demo only: no checkout, accounts, inventory, or payment backend. Host statically on Cloudflare Workers or run with npx serve . from the project root.",
+    category: "ecommerce",
+    stack: ["html", "css", "javascript"],
+    priceLabel: "Free",
+    priceCents: 0,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 225,
+    accent: "225",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "shop",
+    coverImage: "/templates/projects/ecommerce/sonojs-ecommerce-17/main.webp",
+    coverImageDark: null,
+    coverVideo: "/templates/projects/ecommerce/sonojs-ecommerce-17/cover.mp4",
+    detailCoverImage:
+      "/templates/projects/ecommerce/sonojs-ecommerce-17/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-ecommerce-17.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-11-24",
+    firstReleasedAt: "2026-11-24",
+    screens: 1,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Five Fold models",
+        body: "Cycle through Air, One, Blue, Sand, and Dusk with a smooth product-stage carousel.",
+      },
+      {
+        title: "Bike configurator",
+        body: "Configure wheels, saddle, handlebar, and basket finishes in the focused detail view.",
+      },
+      {
+        title: "Responsive product stage",
+        body: "Arrow buttons, wheel gestures, drag, keyboard navigation, and reduced-motion support keep browsing natural.",
+      },
+      {
+        title: "Zero-build static",
+        body: "HTML + CSS + vanilla JavaScript with local artwork and fonts; serve with npx serve .",
+      },
+    ],
+    includes: [
+      "index.html + css/style.css + js/app.js",
+      "Local bike and wheel artwork with favicon",
+      "Local display fonts and responsive layout",
+      "Five-bike carousel with drag, wheel, arrow, and keyboard controls",
+      "Bike configurator and demo bag interaction",
+    ],
+    requirements: [
+      "Modern browser",
+      "Static file host (npx serve .)",
+    ],
+  },
+  {
     slug: "sonojs-portfolio-01",
     title: "Jack",
     tagline:
