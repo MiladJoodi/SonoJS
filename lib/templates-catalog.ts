@@ -16687,6 +16687,70 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-website-107",
+    title: "Lumen",
+    tagline:
+      "Inference at the speed of light. - Cinematic AI infrastructure SaaS website.",
+    description:
+      "Lumen is a multi-page premium AI infrastructure SaaS website template by SonoJS (demo brand: Lumen). Zero-build static HTML/CSS/vanilla JavaScript with a dark cinematic visual system, orange light accents, locally bundled GSAP, Lenis, ScrollTrigger, SplitText, and Three.js, plus a scroll-driven WebGL model story. The homepage presents global inference, warm replicas, latency, autoscaling, features, console telemetry, pricing, FAQ, and deployment CTAs. Supporting pages include login, signup, dashboard, models, monitoring, billing, pricing, docs, deploy, and settings. Demo SaaS chrome only: metrics, auth, console, billing, and deployment flows are mock and have no live AI, account, payment, or backend service. Host statically on Cloudflare Workers or run with npx serve . from the project root.",
+    category: "website",
+    websiteVertical: "saas",
+    stack: ["html", "css", "javascript", "threejs", "gsap"],
+    priceLabel: "$29",
+    priceCents: 2900,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 20,
+    accent: "20",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "saas",
+    coverImage: "/websites/projects/sonojs-website-107/main.webp",
+    coverImageDark: null,
+    coverVideo: "/websites/projects/sonojs-website-107/cover.mp4",
+    detailCoverImage:
+      "/websites/projects/sonojs-website-107/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-website-107.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-12-10",
+    firstReleasedAt: "2026-12-10",
+    screens: 11,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Inference at global scale",
+        body: "Sell a fast AI platform with warm replicas, 42 regions, latency telemetry, and an 18,000-GPU story.",
+      },
+      {
+        title: "Scroll-driven 3D platform story",
+        body: "A bundled Three.js scene morphs through model compilation, global routing, and autoscaling stages.",
+      },
+      {
+        title: "Console-ready SaaS chrome",
+        body: "Dashboard, models, monitoring, billing, deployment, settings, pricing, and documentation screens complete the product story.",
+      },
+      {
+        title: "Zero-build static",
+        body: "HTML + CSS + vanilla JavaScript with vendored GSAP, Lenis, ScrollTrigger, SplitText, and Three.js; serve with npx serve .",
+      },
+    ],
+    includes: [
+      "11 HTML pages (home, login, signup, dashboard, models, monitoring, billing, pricing, docs, deploy, settings)",
+      "css/style.css + css/app.css and js/main.js, js/app.js, js/scene.js",
+      "Bundled GSAP, Lenis, ScrollTrigger, SplitText, and Three.js modules",
+      "Dark AI infrastructure landing with WebGL scene, telemetry, feature bento, pricing, and FAQ",
+      "Mock auth, console, model, monitoring, billing, deployment, and settings screens",
+    ],
+    requirements: [
+      "Modern browser with WebGL",
+      "Static file host (npx serve .)",
+    ],
+  },
+  {
     slug: "sonojs-website-106",
     title: "Lustre Loop",
     tagline:
