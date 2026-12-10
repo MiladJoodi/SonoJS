@@ -16687,6 +16687,70 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-website-106",
+    title: "Lustre Loop",
+    tagline:
+      "Zero swirls. - Hand car wash, valeting, and paint protection studio.",
+    description:
+      "Lustre Loop is a multi-page premium hand car wash and valeting website template by SonoJS (demo brand: Lustre Loop, Los Angeles fiction). Zero-build static HTML/CSS/vanilla JavaScript with a violet, foam-cream, and yellow visual system, Instrument Sans and Rethink Sans typography, CSS scroll motion, and a covered-bay service story. The homepage covers the two-bucket wash method, vehicle-size pricing, interiors, paint protection, crew, reviews, Wash Club membership, FAQ, booking, and contact details. Supporting pages include About, Services, Gallery, Journal, Contact, Team, Reviews, Membership, Booking, authentication, profile, settings, bookings, dashboard, and 404. Demo business chrome only: forms do not send data, and there is no real booking, account, payment, or membership backend. Host statically on Cloudflare Workers or run with npx serve . from the project root.",
+    category: "website",
+    websiteVertical: "automotive",
+    stack: ["html", "css", "javascript"],
+    priceLabel: "$29",
+    priceCents: 2900,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 245,
+    accent: "245",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "landing",
+    coverImage: "/websites/projects/sonojs-website-106/main.webp",
+    coverImageDark: null,
+    coverVideo: "/websites/projects/sonojs-website-106/cover.mp4",
+    detailCoverImage:
+      "/websites/projects/sonojs-website-106/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-website-106.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-12-10",
+    firstReleasedAt: "2026-12-10",
+    screens: 19,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Two-bucket wash story",
+        body: "Explain the hand-wash method with five timed steps, foam scenes, and a zero-swirl promise.",
+      },
+      {
+        title: "Services and live pricing",
+        body: "Wash, vac, valet, pet hair, and engine-bay prices update for small, family, and large vehicles.",
+      },
+      {
+        title: "Detailing and membership",
+        body: "Show interior care, four paint-protection coats, crew profiles, reviews, and the recurring Wash Club offer.",
+      },
+      {
+        title: "Full multi-page site",
+        body: "19 HTML pages with booking, gallery, journal, contact, account, dashboard, and responsive navigation chrome.",
+      },
+    ],
+    includes: [
+      "19 HTML pages (home, services, gallery, about, journal, booking, account, dashboard, 404…)",
+      "styles.css + script.js + optional GSAP motion variant",
+      "Local car-wash, interior, crew, gallery, and favicon assets",
+      "Scroll scenes, price-size switcher, gallery, FAQ, reviews, and booking demo",
+      "Wash Club, member area, profile, settings, and dashboard demo screens",
+    ],
+    requirements: [
+      "Modern browser",
+      "Static file host (npx serve .)",
+    ],
+  },
+  {
     slug: "sonojs-website-105",
     title: "Lumière",
     tagline:

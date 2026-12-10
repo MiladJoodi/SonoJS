@@ -12,6 +12,7 @@
     "registry:loaders": "node scripts/generate-example-loaders.mjs",
     "registry:build": "npm run registry:loaders && node scripts/generate-ai-example-registry-items.mjs && node scripts/build-registry.mjs && node scripts/build-access-index.mjs",
     "access:index": "node scripts/build-access-index.mjs",
+    "prebuild": "npm run access:index",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
