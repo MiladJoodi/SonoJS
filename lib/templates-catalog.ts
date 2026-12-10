@@ -2004,6 +2004,69 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-ecommerce-18",
+    title: "Lumé",
+    tagline:
+      "A soft jasmine ritual. - Editorial hand cream storefront.",
+    description:
+      "Lumé is a cinematic jasmine hand cream storefront by SonoJS (demo brand: LUMÉ). Zero-build static HTML/CSS/vanilla JavaScript with a quiet editorial layout, Inter Tight typography, a scroll-driven hero film, and a focused product section for a 75 ml hand and body cream. The story moves through the formula, dry-skin problem, application ritual, and result before releasing into the shop card with ingredient, texture, use, and packaging details. Add-to-bag buttons update the demo bag count. Frontend demo only: no checkout, accounts, inventory, or payment backend. Host statically on Cloudflare Workers or run with npx serve . from the project root.",
+    category: "ecommerce",
+    stack: ["html", "css", "javascript"],
+    priceLabel: "Free",
+    priceCents: 0,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 42,
+    accent: "42",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "shop",
+    coverImage: "/templates/projects/ecommerce/sonojs-ecommerce-18/main.webp",
+    coverImageDark: null,
+    coverVideo: "/templates/projects/ecommerce/sonojs-ecommerce-18/cover.mp4",
+    detailCoverImage:
+      "/templates/projects/ecommerce/sonojs-ecommerce-18/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-ecommerce-18.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-12-10",
+    firstReleasedAt: "2026-12-10",
+    screens: 2,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Scroll-driven jasmine story",
+        body: "A cinematic hero film carries the page through the formula, problem, ritual, and result chapters.",
+      },
+      {
+        title: "Focused product shop",
+        body: "Lumé Cream is presented with price, ingredient, texture, use, and recyclable-pack details.",
+      },
+      {
+        title: "Soft editorial motion",
+        body: "Canvas video scrubbing, chapter reveals, blur transitions, and reduced-motion support shape the experience.",
+      },
+      {
+        title: "Zero-build static",
+        body: "HTML + CSS + vanilla JavaScript with local product artwork and fonts; serve with npx serve .",
+      },
+    ],
+    includes: [
+      "index.html + style.css + script.js",
+      "Local product artwork, hero video, favicon, and Inter Tight fonts",
+      "Scroll-driven video story with canvas frame caching and fallback playback",
+      "Shop section with product specifications and feature grid",
+      "Demo bag counter with two Add to bag entry points",
+    ],
+    requirements: [
+      "Modern browser",
+      "Static file host (npx serve .)",
+    ],
+  },
+  {
     slug: "sonojs-ecommerce-17",
     title: "Pliko",
     tagline:
