@@ -10142,6 +10142,69 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-landing-32",
+    title: "Chaverse",
+    tagline:
+      "A taste of stillness in every cup. - Japanese tea ritual landing.",
+    description:
+      "Chaverse is a scroll-cinema Japanese tea ritual landing by SonoJS (demo brand: CHAVERSE). Zero-build static HTML/CSS/vanilla JavaScript with a cinematic intro film, editorial Japanese typography, drifting petal canvases, layered tea scenes, and a six-tea explorer. Browse Uji Matcha, Kyoto Hojicha, Shizuoka Sencha, Tokyo Genmaicha, Nara Sakura-yu, and Kagoshima Kuro through the horizontal rail, arrow controls, drag gestures, keyboard navigation, and timed transitions. The page closes with an Our Menu grid of six mindful tea moments. Demo brand experience only; no ordering, accounts, or payment backend. Run with npx serve . or host statically on Cloudflare Workers.",
+    category: "landing",
+    stack: ["html", "css", "javascript"],
+    priceLabel: "Free",
+    priceCents: 0,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 340,
+    accent: "340",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "landing",
+    coverImage: "/templates/projects/landing/sonojs-landing-32/main.webp",
+    coverImageDark: null,
+    coverVideo: "/templates/projects/landing/sonojs-landing-32/cover.mp4",
+    detailCoverImage:
+      "/templates/projects/landing/sonojs-landing-32/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-landing-32.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-12-10",
+    firstReleasedAt: "2026-12-10",
+    screens: 3,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Six tea rituals",
+        body: "Explore Uji Matcha, Kyoto Hojicha, Shizuoka Sencha, Tokyo Genmaicha, Nara Sakura-yu, and Kagoshima Kuro.",
+      },
+      {
+        title: "Scroll-cinema intro",
+        body: "A cinematic intro film and hero scene reveal the CHAVERSE wordmark before the tea explorer opens.",
+      },
+      {
+        title: "Drag to explore",
+        body: "Use the tea rail, arrows, drag gestures, keyboard controls, and timed transitions to move between scenes.",
+      },
+      {
+        title: "Zero-build static",
+        body: "HTML + CSS + vanilla JavaScript with local WebP art, video, and fonts; serve with npx serve .",
+      },
+    ],
+    includes: [
+      "index.html + css/styles.css + js/app.js",
+      "Intro film, hero stills, tea plates, bowls, thumbnails, and favicon",
+      "Six-tea scene explorer with horizontal rail and navigation controls",
+      "Petal canvas effects, layered transitions, and reduced-motion support",
+      "Our Menu grid with six tea descriptions and flavor notes",
+    ],
+    requirements: [
+      "Modern browser",
+      "Static file host (npx serve .)",
+    ],
+  },
+  {
     slug: "sonojs-website-01",
     title: "Empire Owl Salon",
     tagline:
