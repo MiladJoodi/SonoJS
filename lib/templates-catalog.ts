@@ -10205,6 +10205,69 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-landing-33",
+    title: "Lanterns",
+    tagline:
+      "A candlelit 3D print gallery - walk the Haunted Hall collection.",
+    description:
+      "Lanterns is a 3D art-gallery print-shop landing by SonoJS (demo brand: Lanterns, collection: Haunted Hall). Zero-build static HTML/CSS/vanilla JavaScript with Three.js. Scroll or drag to walk around a candlelit circular hall of nine framed ghost paintings; click a print to step closer, then open its product page with paper, size, signature, and frame options, quantity, accordions, and a related-prints band. A list view, live bag drawer with subtotal, keyboard and arrow navigation, focus tooltips, and a generated fallback sprite sheet keep it usable when the artwork image is unavailable. Demo storefront only; no checkout, accounts, or payment backend. Run with npx serve . or host statically on Cloudflare Workers.",
+    category: "landing",
+    stack: ["html", "css", "javascript", "threejs"],
+    priceLabel: "Free",
+    priceCents: 0,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 268,
+    accent: "32",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "landing",
+    coverImage: "/templates/projects/landing/sonojs-landing-33/main.webp",
+    coverImageDark: null,
+    coverVideo: "/templates/projects/landing/sonojs-landing-33/cover.mp4",
+    detailCoverImage:
+      "/templates/projects/landing/sonojs-landing-33/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-landing-33.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-12-12",
+    firstReleasedAt: "2026-12-12",
+    screens: 4,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Nine prints in 3D",
+        body: "Walk a candlelit circular hall hung with nine framed ghost prints by fictional artists.",
+      },
+      {
+        title: "Step in and open",
+        body: "Scroll, drag, or use the arrows to move; click a frame to focus it and open the full product page.",
+      },
+      {
+        title: "Print shop options",
+        body: "Choose paper, size, signature, and frame, set quantity, and add pieces to the bag.",
+      },
+      {
+        title: "List and bag",
+        body: "Switch between gallery and list views, then open the bag drawer with live quantities and subtotal.",
+      },
+    ],
+    includes: [
+      "index.html + css/style.css + js/main.js",
+      "Three.js module, print sprite sheet, favicons, and local fonts",
+      "360-degree gallery, focus transitions, list view, and product pages",
+      "Paper, size, signature, and frame selectors with bag drawer",
+      "Keyboard, drag, wheel, and reduced-motion support",
+    ],
+    requirements: [
+      "Modern browser",
+      "Static file host (npx serve .)",
+    ],
+  },
+  {
     slug: "sonojs-website-01",
     title: "Empire Owl Salon",
     tagline:
