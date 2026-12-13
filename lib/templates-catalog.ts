@@ -2130,6 +2130,69 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-ecommerce-19",
+    title: "Aero Drift",
+    tagline:
+      "Featherlight city runs. - Sneaker colourway configurator.",
+    description:
+      "Aero Drift is a one-screen sneaker product configurator by SonoJS (demo brand: Aero Drift). Zero-build static HTML/CSS/vanilla JavaScript with local Schibsted Grotesk, layered product sprites, and twelve colourways (Glacier, Aqua, Olive, Volt, Sandstone, Ember, Coral, Rose, Burgundy, Lavender, Navy, Panda). A giant model wordmark and a 3D-tilting shoe float on a colour-morphing stage; browse with thumbnails, arrows, wheel, drag/swipe, or keyboard, watch each colour retheme the page, and use Add to bag for a flying product animation, badge count, and free-shipping progress. Pointer parallax, entry animations, and reduced-motion fallbacks are included. Frontend demo only: no checkout, accounts, inventory, or payment backend. Host statically on Cloudflare Workers or run with npx serve . from the project root.",
+    category: "ecommerce",
+    stack: ["html", "css", "javascript"],
+    priceLabel: "Free",
+    priceCents: 0,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 17,
+    accent: "17",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "shop",
+    coverImage: "/templates/projects/ecommerce/sonojs-ecommerce-19/main.webp",
+    coverImageDark: null,
+    coverVideo: "/templates/projects/ecommerce/sonojs-ecommerce-19/cover.mp4",
+    detailCoverImage:
+      "/templates/projects/ecommerce/sonojs-ecommerce-19/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-ecommerce-19.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-12-13",
+    firstReleasedAt: "2026-12-13",
+    screens: 1,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Twelve colourways",
+        body: "Glacier through Panda, each retheming the whole stage as you browse.",
+      },
+      {
+        title: "Layered shoe stage",
+        body: "A floating product sprite with pointer tilt, a soft shadow, and a giant model wordmark.",
+      },
+      {
+        title: "Many ways to browse",
+        body: "Thumbnails, arrows, wheel, drag/swipe, and keyboard move between colourways.",
+      },
+      {
+        title: "Add to bag motion",
+        body: "The shoe flies into the bag, the badge counts up, and free shipping fills.",
+      },
+    ],
+    includes: [
+      "index.html + css/style.css + js/main.js",
+      "Local Schibsted Grotesk and three sneaker sprite sheets",
+      "Twelve colourways, layered product fit, and theme transitions",
+      "Thumbnail rail, wheel/drag/keyboard navigation, and parallax float",
+      "Flying add-to-bag animation, badge count, and shipping progress",
+    ],
+    requirements: [
+      "Modern browser",
+      "Static file host (npx serve .)",
+    ],
+  },
+  {
     slug: "sonojs-portfolio-01",
     title: "Jack",
     tagline:
