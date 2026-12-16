@@ -2193,6 +2193,67 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-ecommerce-20",
+    title: "Leon",
+    tagline: "Spin to win. - LEON bonus wheel promo.",
+    description:
+      "Leon is a one-screen spin-to-win bonus wheel promo by SonoJS (demo brand: LEON). Zero-build static HTML/CSS/vanilla JavaScript with local Uni Sans, Roboto, and Mansalva fonts and painted wheel artwork. A hero figure stands beside a layered prize wheel labelled 100% bonus, 10,000₺, 15,000₺, and 50,000₺; press Spin and the wheel rotates before a Better luck next time modal offers Try Again, then a Welcome Bonus up to 50,000₺ sign-up modal appears. Responsive aspect-ratio layout, hover states, and modal transitions are included. Demo promo chrome only; no accounts, wagering, or payment backend. Run with npx serve . or host statically on Cloudflare Workers.",
+    category: "ecommerce",
+    stack: ["html", "css", "javascript"],
+    priceLabel: "Free",
+    priceCents: 0,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 42,
+    accent: "42",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "shop",
+    coverImage: "/templates/projects/ecommerce/sonojs-ecommerce-20/main.webp",
+    coverImageDark: null,
+    coverVideo: "/templates/projects/ecommerce/sonojs-ecommerce-20/cover.mp4",
+    detailCoverImage:
+      "/templates/projects/ecommerce/sonojs-ecommerce-20/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-ecommerce-20.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-12-16",
+    firstReleasedAt: "2026-12-16",
+    screens: 3,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Spin the bonus wheel",
+        body: "Press Spin to rotate the layered wheel with 100% bonus, 10,000₺, 15,000₺, and 50,000₺ segments.",
+      },
+      {
+        title: "Lose and retry",
+        body: "The first spin opens a Better luck next time modal with a Try Again action.",
+      },
+      {
+        title: "Welcome bonus modal",
+        body: "The retry lands on the win state and opens a Sign up to LEON welcome bonus panel.",
+      },
+      {
+        title: "Painted promo stage",
+        body: "A dark arena backdrop, hero figure, and local fonts keep the loop feeling like a game promo.",
+      },
+    ],
+    includes: [
+      "index.html + css/fonts.css + css/style.css + js/main.js",
+      "Wheel, hero, background, popup, t-shirt, and logo artwork",
+      "Uni Sans, Roboto, and Mansalva font files",
+      "Two-step spin sequence with modals and Try Again/Get Bonus actions",
+    ],
+    requirements: [
+      "Modern browser",
+      "Static file host (npx serve .)",
+    ],
+  },
+  {
     slug: "sonojs-portfolio-01",
     title: "Jack",
     tagline:
