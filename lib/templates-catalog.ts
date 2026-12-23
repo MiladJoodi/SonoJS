@@ -10949,6 +10949,69 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-landing-36",
+    title: "Copperline Gym",
+    tagline:
+      "Stronger starts here. - Scroll-scrubbed gym membership landing.",
+    description:
+      "Copperline Gym is a scroll-driven fitness club landing by SonoJS (demo brand: Copperline Gym). Zero-build static HTML/CSS/vanilla JavaScript with local Montserrat + Outfit fonts, a copper-and-wood stage, and a frame-by-frame film scrubber. Scrolling the track drives a 9.8-beat timeline: 3D-perspective Copperline Performance and Earn every rep. signs turn, an Every rep. wall slogan lands beside a glass Strength zone card with Explore and Book a Coach actions, then Core, Pro, and Elite membership cards fan in 3D and Elite lifts on hover or tap. Two overview slides (Outwork yesterday. and Book a free tour) switch with arrows and a two-dot rail, while the fixed nav, search, Login, Start Free Trial, and tilted Stronger starts here. hero frame the screen. film.mp4 is decoded once with WebCodecs + mp4box.js in a worker, scrubbed with blended frames and an LRU bitmap cache, and falls back to a plain video element and poster still. Reduced motion and responsive scaling are included. Demo gym chrome only; no accounts, booking, or payment backend. Run with npx serve . or host statically on Cloudflare Workers.",
+    category: "landing",
+    stack: ["html", "css", "javascript"],
+    priceLabel: "Free",
+    priceCents: 0,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 24,
+    accent: "24",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "landing",
+    coverImage: "/templates/projects/landing/sonojs-landing-36/main.webp",
+    coverImageDark: null,
+    coverVideo: "/templates/projects/landing/sonojs-landing-36/cover.mp4",
+    detailCoverImage:
+      "/templates/projects/landing/sonojs-landing-36/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-landing-36.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-12-23",
+    firstReleasedAt: "2026-12-23",
+    screens: 4,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Scroll-scrubbed film",
+        body: "A 9.8-beat scroll story drives film.mp4 decoded with WebCodecs + mp4box and blended frame playback.",
+      },
+      {
+        title: "Kinetic type scene",
+        body: "3D signs, the Every rep. wall slogan, and the tilted Stronger starts here. hero share one stage.",
+      },
+      {
+        title: "Strength zone + plans",
+        body: "A glass Strength zone card expands on hover or tap; Core, Pro, and Elite plan cards fan in 3D.",
+      },
+      {
+        title: "Overview slides",
+        body: "Outwork yesterday. and Book a free tour slides switch with arrows, a two-dot rail, and trial CTAs.",
+      },
+    ],
+    includes: [
+      "index.html with bundled Montserrat and Outfit fonts",
+      "plate.webp poster, athletes.webp plan sheet, and film.mp4",
+      "mp4box.all.min.js for frame extraction",
+      "WebCodecs frame decoder with LRU cache and plain video fallback",
+      "Scroll timeline, sign/wall/zone/plan scene, overview slides, and responsive layout",
+    ],
+    requirements: [
+      "Modern browser (WebCodecs recommended; video fallback included)",
+      "Static file host (npx serve .)",
+    ],
+  },
+  {
     slug: "sonojs-website-01",
     title: "Empire Owl Salon",
     tagline:
