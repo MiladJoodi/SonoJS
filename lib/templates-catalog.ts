@@ -2254,6 +2254,69 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-ecommerce-21",
+    title: "Oat & Ember",
+    tagline:
+      "Pour in spirals. - Scroll-driven 3D coffee bag carousel.",
+    description:
+      "Oat & Ember is a scroll-driven coffee roastery storefront by SonoJS (demo brand: Oat & Ember). Zero-build static HTML/CSS/JavaScript with Three.js, GLTFLoader + MeshoptDecoder, RoomEnvironment reflections, local Fraunces + Manrope fonts, and a chroma-keyed WebGL coffee video stage. Scrolling the 500vh film pins the POUR IN SPIRALS. headline, swaps the brew film at 93°C / 9 BAR / 28 SEC with a CREMA outline word, then reveals a circular clip-path carousel of six 3D coffee bags (Cerrado, Sidamo, Antioquia, Huila, Tarrazú, Yirgacheffe) with printed Fraunces labels, an orbit line, curved blend captions, and dot navigation. Drag, tap the sides, or use arrow keys to spin the bag ring; the stage warms from cool grey to beige as the ring settles, and reduced motion falls back to a static frame. Demo storefront chrome only; no cart, checkout, or payment backend. Serve with npx serve . or host statically on Cloudflare Workers.",
+    category: "ecommerce",
+    stack: ["html", "css", "javascript", "threejs"],
+    priceLabel: "Free",
+    priceCents: 0,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 26,
+    accent: "26",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "shop",
+    coverImage: "/templates/projects/ecommerce/sonojs-ecommerce-21/main.webp",
+    coverImageDark: null,
+    coverVideo: "/templates/projects/ecommerce/sonojs-ecommerce-21/cover.mp4",
+    detailCoverImage:
+      "/templates/projects/ecommerce/sonojs-ecommerce-21/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-ecommerce-21.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-12-23",
+    firstReleasedAt: "2026-12-23",
+    screens: 2,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Scroll-driven film",
+        body: "A 500vh pinned coffee film with chroma-keyed WebGL, POUR IN SPIRALS. headline, 93°C / 9 BAR / 28 SEC spec, and CREMA word.",
+      },
+      {
+        title: "Circular reveal",
+        body: "The bag carousel opens through an expanding circular clip-path from the cup centre.",
+      },
+      {
+        title: "Six 3D coffee bags",
+        body: "Cerrado, Sidamo, Antioquia, Huila, Tarrazú, and Yirgacheffe bags with printed labels and an orbit line.",
+      },
+      {
+        title: "Spin the ring",
+        body: "Drag, tap the sides, or use arrow keys; the stage warms from cool grey to beige as the ring settles.",
+      },
+    ],
+    includes: [
+      "index.html (markup, CSS, Three.js and WebGL code)",
+      "assets/coffee.mp4, coffee.png, and bag.glb model",
+      "Local Fraunces + Manrope woff2 fonts",
+      "vendor Three.js + GLTFLoader, MeshoptDecoder, RoomEnvironment, DecalGeometry",
+      "Scroll film stage, six labelled bags, orbit line, dots, and spinning ring",
+    ],
+    requirements: [
+      "Modern browser",
+      "Static file host (npx serve .)",
+    ],
+  },
+  {
     slug: "sonojs-portfolio-01",
     title: "Jack",
     tagline:
