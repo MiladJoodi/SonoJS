@@ -9276,6 +9276,68 @@ export const templateProjects: TemplateProject[] = [
     ],
   },
   {
+    slug: "sonojs-saas-20",
+    title: "Neural",
+    tagline:
+      "World-class digital products. - Cinematic video SaaS hero.",
+    description:
+      "Neural is a full-viewport digital product studio SaaS hero by SonoJS (demo brand: Neural). Zero-build static HTML/CSS/vanilla JavaScript with local Sora variable font, a looping hero.mp4 film with poster.jpg fallback, and a glass pill CTA with layered blur, glow, and gradient hairline. The locked 1536x1024 composition centers the NEURAL wordmark, About / Product / Solutions links, Log in / Request access, Contact sales pill, and the World-Class Digital Products / Work on Time, Right on Target. headline with subcopy, Get started today CTA, four feature chevrons (Strategic partner, End-to-end delivery, Long-term impact), and Trusted by innovative teams around the world. footer. CSS-only entry stagger wipes and lifts the nav, headline, sub, CTA, features, rule, and footer; a responsive flow layout with glass burger menu covers tablet, phone, and short landscape screens; reduced motion pauses the film and skips animation. Demo studio chrome only; no forms, auth, or product backend. Run with npx serve . or host statically on Cloudflare Workers.",
+    category: "saas",
+    stack: ["html", "css", "javascript"],
+    priceLabel: "Free",
+    priceCents: 0,
+    rating: 0,
+    reviewCount: 0,
+    salesLabel: "",
+    coverHue: 215,
+    accent: "215",
+    enabled: true,
+    access: "member",
+    badge: "new",
+    coverVariant: "saas",
+    coverImage: "/templates/projects/saas/sonojs-saas-20/main.webp",
+    coverImageDark: null,
+    coverVideo: "/templates/projects/saas/sonojs-saas-20/cover.mp4",
+    detailCoverImage: "/templates/projects/saas/sonojs-saas-20/main.webp",
+    detailCoverImageDark: null,
+    liveUrl: "https://sonojs-saas-20.sonojs3.workers.dev/",
+    downloadUrl: "",
+    version: "1.0.0",
+    updatedAt: "2026-12-23",
+    firstReleasedAt: "2026-12-23",
+    screens: 1,
+    runCommand: "npx serve .",
+    highlights: [
+      {
+        title: "Cinematic hero film",
+        body: "A looping hero.mp4 with poster fallback sits behind a soft veil and glass pill CTA.",
+      },
+      {
+        title: "Glass CTA + locked layout",
+        body: "Layered blur, glow, and gradient border hold the 1536x1024 composition with feature chevrons.",
+      },
+      {
+        title: "Entry stagger",
+        body: "CSS wipes and lifts reveal the nav, headline, subcopy, CTA, feature row, rule, and footer in sequence.",
+      },
+      {
+        title: "Responsive flow menu",
+        body: "Tablet, phone, and short landscape screens switch to a flow layout with a glass burger panel.",
+      },
+    ],
+    includes: [
+      "index.html (markup, CSS, and entry/video scripts)",
+      "assets/hero.mp4, poster.jpg, and sora.woff2",
+      "Locked 1536x1024 hero composition with glass pill CTA",
+      "Responsive flow layout, glass burger menu, and reduced-motion video control",
+      "CSS entry wipe/lift stagger and feature chevron row",
+    ],
+    requirements: [
+      "Modern browser",
+      "Static file host (`npx serve .`)",
+    ],
+  },
+  {
     slug: "sonojs-hero-72",
     title: "Oryon",
     tagline:
